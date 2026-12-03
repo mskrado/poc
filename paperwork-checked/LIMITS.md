@@ -14,7 +14,7 @@ This pack is a **check**, not a guarantee. Everything below is what we know did 
 - **Runs are not perfectly repeatable.** An identical request after a server restart did not always give identical output. That is why any field on which two runs disagree goes to a person.
 - **Synthetic files are labelled and planted.** The synthetic bill, agreement and purchase order were built by us. They show that the rules catch what we planted, not how often real documents disagree.
 - **Public documents are named, dated and linked to their official pages, not bundled.** Owners may move or change them; each answer key is tied to the exact bytes we tested (SHA-256 recorded in the key). A different version needs its own key. See [SOURCES.md](SOURCES.md).
-- **Zara's unit-agreement and finish-code scripts are not in this pack.** Their rules are written down in [the spec-sheet folder](desks/5-spec-sheets/README.md) so you can rebuild them.
+- **Zara's unit-agreement script is left out because it is hard-coded to the Kohler sheet** (the file path and four hand-paired drawing callouts), so it isn't a tool a member could reuse. **The finish-code check (rule R2) is a person's check:** every finish code has exactly one finish name. 4 codes, 4 names on p1. See [the spec-sheet folder](desks/5-spec-sheets/README.md).
 - **The reproducibility gate (Dec 2, 2026) shows scoring can be rerun**: clean virtual environment from the pinned requirements, records validated, the scorer's tests passed, both reconciliation scripts reproduced their frozen outputs byte for byte. It says nothing about model accuracy.
 
 ## Per desk: scores and who graded them

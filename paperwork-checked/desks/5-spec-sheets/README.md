@@ -32,7 +32,7 @@ Kohler: fifteen fields in key v1 (sixteen in v2, which splits the accessibility 
 Declared on Nov 30, 2026, outside the answer keys, so [`score.py`](../../shared/score.py) does not execute them:
 
 - **R1, unit agreement (Kohler):** every dual-unit value on the sheet must agree within 1 mm after converting inches times 25.4. Also gpm to lpm (times 3.78541, within 0.1) and psi to bar (times 0.0689476, within 0.01).
-- **R2, finish list against finish codes (Kohler):** every finish code has exactly one finish name.
+- **R2, finish list against finish codes (Kohler):** every finish code has exactly one finish name. 4 codes, 4 names on p1.
 - **R3, cross-run agreement:** any field whose value, status or quote differs across the cold repeats goes to a person, whatever its score.
 - **R4, always-person fields:** `accessibility_claim`, `sold_separately`, `greenguard_certified`, `ul962_listed` and `warranty`. Claims and qualifiers are read by a person.
 - **R5, absent fields:** any value returned for an `absent` field goes to a person and is never published.
@@ -47,7 +47,7 @@ Declared on Nov 30, 2026, outside the answer keys, so [`score.py`](../../shared/
 ### What a script does, and what a person does
 
 - **Automated:** the place and value scoring ([`score.py`](../../shared/score.py)).
-- **A person:** the **span and label checks**. [`score.py`](../../shared/score.py) does not check that a span sits under the field's own label or table column. The unit-agreement and finish-code rules (R1, R2) were run by Zara's own scripts, which are not part of this pack; the rules above let you rebuild them.
+- **A person:** the **span and label checks**. [`score.py`](../../shared/score.py) does not check that a span sits under the field's own label or table column. The unit-agreement script is not in this pack: it is hard-coded to the Kohler sheet (the file path and four hand-paired drawing callouts), so it isn't a tool a member could reuse. The finish-code check (rule R2: every finish code has exactly one finish name; 4 codes, 4 names on p1) is a person's check.
 
 ### Limits, scores and who graded them
 
