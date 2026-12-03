@@ -1,0 +1,47 @@
+SYNTHETIC DOCUMENT
+Built for a paperwork-check test from lines printed on the George Mason University sample invoice (invoice date March 31, 2025).
+This is not a George Mason University record. Planted mismatches are marked [PLANTED]. synthetic: true
+
+
+
+
+Purchase Order
+
+
+Purchase order #: PO05156064
+PO date: March 1, 2025                                           (constructed for this test)
+
+Vendor: Company Name
+1. Street Address
+City, ST ZIP Code
+
+Bill to
+George Mason University
+Attn: Accounts Payable
+4400 University Dr.
+4200 Merten Hall, MSN 3C1
+Fairfax, VA 22030
+
+Qty         Description                                                                           Unit price    Line total
+
+1           Service fee                                                                               25.00         25.00
+5           Labor                                                                                     45.00        225.00    [PLANTED]
+
+            Planted labor-line mismatch. The official invoice unit price and line total differ.
+
+1           Part #2451A Model #1258474                                                              345.00         345.00
+1           Part #456B Model #34758                                                                 130.00         130.00
+
+
+                                                                 Merchandise total                                 725.00
+                                                                 Sales tax                                           0.00
+                                                                 Shipping                                      as invoiced
+
+This purchase order does not state a bank account or other remittance-account number.
+A person must confirm any remit-to or bank change on a contact already in the supplier record, never one printed only on the invoice.
+
+
+
+
+SYNTHETIC · synthetic: true · PF-20261130-paperwork-checked · not a GMU record · page 1 of 1
+

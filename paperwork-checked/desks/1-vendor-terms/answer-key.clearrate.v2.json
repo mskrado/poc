@@ -1,0 +1,209 @@
+{
+  "doc_id": "clearrate-business-tcs-v5-2026-02-09",
+  "source_url": "https://www.clearrate.com/static-assets/files/resources/regulatory/BUSINESS-TCs-V5-2-9-2026.pdf",
+  "file_sha256": "6866bf1f9e9d344ad726bdbee257292c47342308e0f224ba284a35afc4da93ce",
+  "synthetic": false,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "fields": [
+    {
+      "name": "service_commencement_date.rule",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "conflict",
+      "recon_group": "start_date",
+      "candidates": [
+        {
+          "raw": "Service Commencement Date: The date(s) on which Clear Rate first makes Service available for use by\nCustomer.",
+          "page": 2,
+          "span": [
+            2764,
+            2873
+          ],
+          "bbox": null
+        },
+        {
+          "raw": "Accordingly, a single Service Order containing multiple Service Locations or Services may have\nmultiple Service Commencement Dates.",
+          "page": 2,
+          "span": [
+            2874,
+            3005
+          ],
+          "bbox": null
+        },
+        {
+          "raw": "If services, however, are being provided prior to the signing of an\nAgreement, or customer renews an existing agreement and services are in use in the previous and newly executed\nagreement, the Service Commencement Date shall be the day the new Agreement is executed.",
+          "page": 2,
+          "span": [
+            3006,
+            3273
+          ],
+          "bbox": null
+        },
+        {
+          "raw": "If there are services\nthat are being provided as a temporary service, the Service Commencement Date shall be the date that the\npermanent services are first made available for the Customer’s use.",
+          "page": 2,
+          "span": [
+            3274,
+            3468
+          ],
+          "bbox": null
+        },
+        {
+          "raw": "2.6 Service Commencement Date. Upon installation and connection of the necessary facilities and equipment to\nprovide the Services, or in the case of Voice, the earlier of the date any of the services are first utilized by\nCustomer (as determined by Clear Rate’s records), or the 180th day after the Effective Date",
+          "page": 3,
+          "span": [
+            4850,
+            5163
+          ],
+          "bbox": null
+        }
+      ]
+    },
+    {
+      "name": "renewal_term.length",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": [
+        {
+          "raw": "as\nspecified in the Service Order",
+          "page": 8,
+          "span": [
+            3712,
+            3745
+          ],
+          "bbox": null
+        }
+      ]
+    },
+    {
+      "name": "service_term.default_months",
+      "raw": "twelve (12) months",
+      "normalized": {
+        "value": 12,
+        "unit": "month"
+      },
+      "page": 8,
+      "span": [
+        3436,
+        3454
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "notice_expiry"
+    },
+    {
+      "name": "termination_notice.min_days_before_expiry",
+      "raw": "at least (30) days prior to the expiration",
+      "normalized": {
+        "value": 30,
+        "unit": "day"
+      },
+      "page": 9,
+      "span": [
+        351,
+        393
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "notice_expiry"
+    },
+    {
+      "name": "termination_notice.max_days_before_expiry",
+      "raw": "not more than (90) days prior to the expiration",
+      "normalized": {
+        "value": 90,
+        "unit": "day"
+      },
+      "page": 9,
+      "span": [
+        424,
+        471
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "notice_expiry"
+    },
+    {
+      "name": "early_termination_charge.percent_of_avg_monthly_invoice",
+      "raw": "ninety percent (90%)",
+      "normalized": {
+        "value": 90,
+        "unit": "percent"
+      },
+      "page": 2,
+      "span": [
+        1469,
+        1489
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "early_termination_charge.lookback_months",
+      "raw": "previous twelve (12) months",
+      "normalized": {
+        "value": 12,
+        "unit": "month"
+      },
+      "page": 2,
+      "span": [
+        1529,
+        1556
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "price_change.cancel_window_days",
+      "raw": "thirty (30) days from receipt of such notice to cancel",
+      "normalized": {
+        "value": 30,
+        "unit": "day"
+      },
+      "page": 8,
+      "span": [
+        4437,
+        4491
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    }
+  ]
+}

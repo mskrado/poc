@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PF-20261130 answer key / run record v0.8",
+  "type": "object",
+  "required": [
+    "doc_id",
+    "file_sha256",
+    "source_url",
+    "synthetic",
+    "fields",
+    "text_layer"
+  ],
+  "properties": {
+    "doc_id": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "description": "true if any line was planted or built"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "raw",
+          "normalized",
+          "page",
+          "span",
+          "bbox"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "dotted path, e.g. consignee.name or lines[2].amount"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "null only when expect/status is absent or conflict"
+          },
+          "span": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[start, end) char offsets in that page's text layer"
+          },
+          "bbox": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "[x0, y0, x1, y1] in PDF points; required for scans, null for text-native"
+          },
+          "required": {
+            "type": "boolean",
+            "default": true
+          },
+          "planted": {
+            "type": "boolean",
+            "default": false,
+            "description": "true for a deliberate mismatch"
+          },
+          "raw": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "text exactly as on the page (key) or as the prompt returned it (run)"
+          },
+          "normalized": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ],
+                "description": "typed: trimmed, case-folded, numbers parsed, dates ISO 8601"
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "unit or ISO 4217 currency"
+              }
+            }
+          },
+          "recon_group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "fields that must reconcile, e.g. 'weights' (lines sum to total) or 'dates' (issue <= due)"
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "routing only; never counted as a check"
+          },
+          "review": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "written by the person, never by the prompt",
+            "required": [
+              "outcome",
+              "reviewer",
+              "at"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "ok",
+                  "wrong_value",
+                  "missing",
+                  "extra",
+                  "right_value_wrong_place"
+                ]
+              },
+              "reviewer": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "expect": {
+            "enum": [
+              "present",
+              "absent",
+              "conflict"
+            ],
+            "default": "present",
+            "description": "key only. absent: correct output is status not_in_document, any value scores extra. conflict: correct output lists every candidate span with status conflict and routes to a person; picking one scores wrong_value"
+          },
+          "status": {
+            "enum": [
+              "found",
+              "not_in_document",
+              "conflict"
+            ],
+            "default": "found",
+            "description": "run only"
+          },
+          "candidates": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "page": {
+                  "type": "integer"
+                },
+                "span": {
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "bbox": {
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "doc_id": {
+                  "type": "string",
+                  "description": "required on every candidate when the record has more than one doc"
+                }
+              }
+            },
+            "description": "for expect/status conflict: one entry per competing source"
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "which doc this field's page/span refer to; defaults to top-level doc_id. May be null only for expect/status conflict or absent, where each candidate carries its own doc_id."
+          }
+        }
+      }
+    },
+    "file_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of the exact file the key/run used"
+    },
+    "prompt_version": {
+      "type": "string",
+      "description": "run records only; absent in the answer key"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "run records only"
+    },
+    "text_layer": {
+      "type": "object",
+      "required": [
+        "tool",
+        "version",
+        "options"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "options": {
+          "type": "string"
+        }
+      },
+      "description": "how page text was extracted; span offsets are valid only against this exact extraction, e.g. {tool: pdftotext, version: 24.02, options: -layout}"
+    },
+    "docs": {
+      "type": "array",
+      "description": "optional, for cross-document records (invoice + PO, EOB + bill). Each entry: doc_id, file_sha256, source_url, synthetic, text_layer. Top-level doc fields describe docs[0].",
+      "items": {
+        "type": "object",
+        "required": [
+          "doc_id",
+          "file_sha256",
+          "synthetic"
+        ],
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          },
+          "file_sha256": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "text_layer": {
+            "$ref": "#/properties/text_layer"
+          }
+        }
+      }
+    }
+  },
+  "x-error-types": {
+    "wrong_value": "field present, normalized value (or unit) differs from key",
+    "missing": "field in key, absent from output",
+    "extra": "field in output, absent from key",
+    "right_value_wrong_place": "value matches but place fails: page differs, OR span does not overlap key span, OR (scans) less than half the predicted bbox area lies inside the key bbox padded by 2 pt"
+  },
+  "x-rules": [
+    "Compare normalized, never raw.",
+    "If span text is not found on the stated page of the hashed file, the field fails regardless of value.",
+    "bbox null is allowed for born-digital PDFs; required for scans.",
+    "confidence never changes an outcome.",
+    "A recon_group fails as a whole if its members do not reconcile.",
+    "IoU is logged as a diagnostic only; it never decides an outcome.",
+    "expect=absent or conflict fields use page/span/bbox of null at field level; places live in candidates.",
+    "Place checks use the field's own doc_id and that doc's hash and text_layer. A recon_group may span docs.",
+    "Duplicate field names in a run are never collapsed and always route to a person. Outcome: ok only if every copy passes value and place; otherwise wrong_value (or right_value_wrong_place if all values match but a place fails). For expect=conflict, N 'found' copies score wrong_value. Scorer reports duplicate_count per field.",
+    "Conflict candidates are place-checked against their own doc_id's hash and text_layer. A cross-doc candidate with no doc_id fails its place check."
+  ],
+  "x-place-match": {
+    "locate": "Find the run's quoted raw text in the stated page's text layer after folding both sides: Unicode NFKC; curly single/double quotes to straight; en/em dash and minus to '-'; non-breaking space to space; collapse whitespace runs; drop soft hyphens. Offsets are mapped back to the ORIGINAL text layer, then the span-overlap rule applies.",
+    "not_folded": "case, digits, punctuation other than the above, word order",
+    "declared": "2026-11-30, before any desk's scored rerun"
+  }
+}

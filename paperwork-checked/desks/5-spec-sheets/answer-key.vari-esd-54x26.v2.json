@@ -1,0 +1,446 @@
+{
+  "doc_id": "vari-esd-54x26",
+  "source_url": "https://www.vari.com/on/demandware.static/-/Library-Sites-VariGlobalContentLibrary/default/dw210e5230/configurator/lower-half/Vari_Universal%20Spec%20Sheet_06-2025.pdf",
+  "file_sha256": "439c5112879da39966d86c6185d82f66b97af841c8bb8a8f1c9c861979f4ad08",
+  "synthetic": false,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "fields": [
+    {
+      "name": "product_title",
+      "raw": "Electric Standing Desks",
+      "normalized": {
+        "value": "electric standing desk",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        0,
+        23
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    },
+    {
+      "name": "brand",
+      "raw": "Vari electric standing desks make it easy",
+      "normalized": {
+        "value": "vari",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        3944,
+        3985
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains",
+      "x_alt_places": [
+        {
+          "page": 1,
+          "span": [
+            9161,
+            9174
+          ]
+        }
+      ]
+    },
+    {
+      "name": "model_number",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": null
+    },
+    {
+      "name": "size_variant",
+      "raw": "54x26",
+      "normalized": {
+        "value": "54x26",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        268,
+        273
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "size"
+    },
+    {
+      "name": "product_weight",
+      "raw": "Assembled Product Weight                                 90 lb                        106 lb                           99 lb                       115 lb                         132 lb",
+      "normalized": {
+        "value": 99,
+        "unit": "lb"
+      },
+      "page": 1,
+      "span": [
+        464,
+        648
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "number"
+    },
+    {
+      "name": "weight_capacity",
+      "raw": "Weight Capacity                                         220 lb                        220 lb                         200 lb                        200 lb                         180 lb",
+      "normalized": {
+        "value": 200,
+        "unit": "lb"
+      },
+      "page": 1,
+      "span": [
+        779,
+        963
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "number"
+    },
+    {
+      "name": "height_range",
+      "raw": "Industry-Leading Height Range (25” to 50 ½”)",
+      "normalized": {
+        "value": "25-50.5",
+        "unit": "in"
+      },
+      "page": 1,
+      "span": [
+        5599,
+        5643
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "range"
+    },
+    {
+      "name": "desktop_thickness",
+      "raw": "1 ¼\" Single Piece Desk Top",
+      "normalized": {
+        "value": 1.25,
+        "unit": "in"
+      },
+      "page": 1,
+      "span": [
+        6028,
+        6054
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "number"
+    },
+    {
+      "name": "material_desktop",
+      "raw": "DESKTOPS — MDF + LAMINATE",
+      "normalized": {
+        "value": "mdf + laminate",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        7039,
+        7064
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "tokens:mdf,laminate",
+      "x_alt_places": [
+        {
+          "page": 1,
+          "span": [
+            7410,
+            7485
+          ]
+        }
+      ]
+    },
+    {
+      "name": "material_legs",
+      "raw": "LEGS — POWDER-COATED STEEL",
+      "normalized": {
+        "value": "powder-coated steel",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        8677,
+        8703
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "tokens:powder,steel",
+      "x_alt_places": [
+        {
+          "page": 1,
+          "span": [
+            5286,
+            5326
+          ]
+        }
+      ]
+    },
+    {
+      "name": "greenguard_certified",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": [
+        {
+          "raw": "GreenGuard                                                 —                            YES                             —                            YES                            YES",
+          "page": 1,
+          "span": [
+            5413,
+            5596
+          ],
+          "bbox": null
+        }
+      ]
+    },
+    {
+      "name": "ul962_listed",
+      "raw": "UL962 Listed                                               —                            YES                            YES                           YES                            YES",
+      "normalized": {
+        "value": true,
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        6240,
+        6423
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "bool"
+    },
+    {
+      "name": "grommets_available",
+      "raw": "Available with Grommets                                    —                              —                            YES                             —                              —",
+      "normalized": {
+        "value": true,
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        2036,
+        2219
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "bool"
+    },
+    {
+      "name": "curved_front_edge_available",
+      "raw": "Available with Curved Front Edge?                          —                              —                            YES                             —                              —",
+      "normalized": {
+        "value": true,
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        1408,
+        1591
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "bool"
+    },
+    {
+      "name": "rear_cable_indentation_width",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": [
+        {
+          "raw": "Rear Cable Indentation Width                              22\"                            22\"                            —                             22\"                           22\"",
+          "page": 1,
+          "span": [
+            1722,
+            1905
+          ],
+          "bbox": null
+        }
+      ]
+    },
+    {
+      "name": "warranty",
+      "raw": "Lifetime Warranty",
+      "normalized": {
+        "value": "lifetime",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        6093,
+        6110
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    },
+    {
+      "name": "country_of_origin",
+      "raw": "Country of Origin: Taiwan",
+      "normalized": {
+        "value": "taiwan",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        6178,
+        6203
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    },
+    {
+      "name": "care_instructions_desktop",
+      "raw": "To clean, wipe with water and a mild soap, then dry the surface immediately with a clean, soft cloth.",
+      "normalized": {
+        "value": "wipe with water and a mild soap, then dry immediately with a clean, soft cloth",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        7937,
+        8038
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "tokens:soap,dry"
+    },
+    {
+      "name": "care_instructions_desktop.disinfect",
+      "raw": "Non-abrasive",
+      "normalized": {
+        "value": "non-abrasive cleaners, such as alcohol-based wipes, can be used to disinfect",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        8039,
+        8051
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains",
+      "x_note": "sentence wraps over three layout lines with diagram callouts between; raw covers its first word on the first line"
+    },
+    {
+      "name": "care_instructions_desktop.avoid",
+      "raw": "Bleach and abrasive cleaners can discolor or",
+      "normalized": {
+        "value": "bleach and abrasive cleaners can discolor or mar the surface",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        8325,
+        8369
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    }
+  ],
+  "x_meta": {
+    "author": "Zara Nova",
+    "grading": "self-graded: built and checked by the author, no second reader yet",
+    "built_at": "2026-11-30",
+    "target": "Vari Electric Standing Desk (4-leg, page 1), size 54x26",
+    "key_rule": "present only when the text layer labels the value; table-cell spans cover the whole row line, so the place check confirms the row and the value check confirms the column",
+    "key_version": 2,
+    "schema": "v0.6",
+    "declared_at": "2026-11-30T11:00+03:00",
+    "changes_from_v1": [
+      "C1 absent fields page null",
+      "C2 multi-sentence rules split into one field per sub-rule"
+    ]
+  }
+}
