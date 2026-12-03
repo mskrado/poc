@@ -1,0 +1,453 @@
+{
+  "doc_id": "ntsb-carla-maersk-bol-attachment-5",
+  "source_url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=6+-+Attachment+5+-+Carla+Maersk+Bill+of+Lading-Master.PDF&ID=40435708",
+  "file_sha256": "9efaff66a77979b573a7fcf083d5e26807973fc56b7875fe5f019cff1f8f42d2",
+  "synthetic": false,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "fields": [
+    {
+      "name": "shipper.name",
+      "raw": "LUKOIL PAN AMERICAS, LLC",
+      "normalized": {
+        "value": "lukoil pan americas, llc",
+        "unit": null
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        330.5,
+        654.5,
+        502.0,
+        663.0
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "parties",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "consignee.name",
+      "raw": "TO THE ORDER OF LUKOIL PAN AMERICAS, LLC",
+      "normalized": {
+        "value": "to the order of lukoil pan americas, llc",
+        "unit": null
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        270.0,
+        313.5,
+        500.0,
+        323.5
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "parties",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "notify_party.name",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": "parties",
+      "candidates": [],
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "freight.terms",
+      "raw": "FREIGHT PAYABLE AS PER CHARTER PARTY",
+      "normalized": {
+        "value": "freight payable as per charter party",
+        "unit": null
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        270.0,
+        303.5,
+        488.0,
+        313.0
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "originals.count",
+      "raw": "THREE (3) ORIGINALS",
+      "normalized": {
+        "value": 3,
+        "unit": "original"
+      },
+      "page": 1,
+      "span": [
+        4632,
+        4651
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "originals",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "quantity.barrels",
+      "raw": "216,049.41",
+      "normalized": {
+        "value": 216049.41,
+        "unit": "barrel"
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        234.5,
+        591.21,
+        267.0,
+        597.96
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "quantities",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "quantity.gallons",
+      "raw": "9,074,075.00",
+      "normalized": {
+        "value": 9074075.0,
+        "unit": "gallon"
+      },
+      "page": 1,
+      "span": [
+        893,
+        905
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "quantities",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "quantity.long_tons",
+      "raw": "25,141.992",
+      "normalized": {
+        "value": 25141.992,
+        "unit": "long_ton"
+      },
+      "page": 1,
+      "span": [
+        1011,
+        1021
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "quantities",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "quantity.metric_tons_air",
+      "raw": "25,545.443",
+      "normalized": {
+        "value": 25545.443,
+        "unit": "metric_ton"
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        234.75,
+        549.46,
+        268.0,
+        556.46
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "quantities",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "quantity.cubic_meters",
+      "raw": "34,325.930",
+      "normalized": {
+        "value": 34325.93,
+        "unit": "cubic_meter"
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        234.75,
+        535.46,
+        268.0,
+        542.71
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "quantities",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "date.clean_on_board",
+      "raw": "March 9, 2015",
+      "normalized": {
+        "value": "2015-03-09",
+        "unit": null
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        63.25,
+        415.21,
+        110.0,
+        428.96
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "dates",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "date.dated_at",
+      "raw": "9TH day of March, 2015",
+      "normalized": {
+        "value": "2015-03-09",
+        "unit": null
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        292.0,
+        132.5,
+        502.0,
+        143.0
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "dates",
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "vessel.name",
+      "raw": "CARLA MAERSK",
+      "normalized": {
+        "value": "carla maersk",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        467,
+        479
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "vessel.voyage",
+      "raw": "16002",
+      "normalized": {
+        "value": "16002",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        491,
+        496
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "vessel.flag",
+      "raw": "DENMARK",
+      "normalized": {
+        "value": "denmark",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        372,
+        379
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "port.loading",
+      "raw": "HOUSTON, TEXAS",
+      "normalized": {
+        "value": "houston, texas",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        649,
+        663
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "port.discharge",
+      "raw": "ONE OR MORE SAFE PORTS VENEZUELA",
+      "normalized": {
+        "value": "one or more safe ports venezuela",
+        "unit": null
+      },
+      "page": 1,
+      "span": null,
+      "bbox": [
+        180.0,
+        324.0,
+        400.0,
+        333.5
+      ],
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "cargo.description",
+      "raw": "MTBE",
+      "normalized": {
+        "value": "mtbe",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        2161,
+        2165
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "cargo.packaging",
+      "raw": "IN BULK",
+      "normalized": {
+        "value": "in bulk",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        690,
+        697
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "candidates": null,
+      "confidence": null,
+      "review": null
+    },
+    {
+      "name": "vgm",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": "quantities",
+      "candidates": [],
+      "confidence": null,
+      "review": null
+    }
+  ],
+  "x_key": {
+    "schema": "v0.7",
+    "self_graded": true,
+    "page_keyed": 1,
+    "page_note": "FIRST ORIGINAL. Pages 2-4 are later originals / a non-negotiable copy of the same bill. The page-1 text layer is dirty; fields whose face string is not in that layer are keyed as scans with PDF-user-space bboxes (origin bottom-left, y up, units in points), measured from a 288 dpi pdftoppm render (4 px/pt; y_pt = 768.96 - y_px * 72 / 288). Page size 594.72 x 768.96 pt.",
+    "frozen_at": "2026-11-30T11:22:00+03:00",
+    "reviewer": "Rex Circuit"
+  }
+}

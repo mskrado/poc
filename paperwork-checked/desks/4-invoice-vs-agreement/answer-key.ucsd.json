@@ -1,0 +1,381 @@
+{
+  "doc_id": "ucsd-consultant-invoice-sample",
+  "source_url": "https://plandesignbuild.ucsd.edu/_files/build/forms/consultant-invoice-sample.pdf",
+  "file_sha256": "0b31ef18e99a47601d31136d6a6fd8af164c04d5798760691d0d4672bde76211",
+  "synthetic": true,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "docs": [
+    {
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "file_sha256": "0b31ef18e99a47601d31136d6a6fd8af164c04d5798760691d0d4672bde76211",
+      "source_url": "https://plandesignbuild.ucsd.edu/_files/build/forms/consultant-invoice-sample.pdf",
+      "synthetic": false,
+      "text_layer": {
+        "tool": "pdftotext",
+        "version": "25.03.0",
+        "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+      }
+    },
+    {
+      "doc_id": "synthetic-ucsd-agreement-abc-15-3",
+      "file_sha256": "2b85a725985f1ce720acaec785479b2632853c68c6ce8c2937449d2002ced007",
+      "source_url": "synthetic:built-for-PF-20261130-paperwork-checked",
+      "synthetic": true,
+      "text_layer": {
+        "tool": "pdftotext",
+        "version": "25.03.0",
+        "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "invoice.agreement_number",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "ABC-15-3",
+      "normalized": {
+        "value": "abc-15-3",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        611,
+        619
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "po_number_match"
+    },
+    {
+      "name": "agreement.agreement_number",
+      "doc_id": "synthetic-ucsd-agreement-abc-15-3",
+      "raw": "ABC-15-33",
+      "normalized": {
+        "value": "abc-15-33",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        341,
+        350
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "po_number_match"
+    },
+    {
+      "name": "invoice.authorization_number",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "ABC-15-3.1",
+      "normalized": {
+        "value": "abc-15-3.1",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        699,
+        709
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "agreement.authorization_number",
+      "doc_id": "synthetic-ucsd-agreement-abc-15-3",
+      "raw": "ABC-15-3.1",
+      "normalized": {
+        "value": "abc-15-3.1",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        486,
+        496
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "invoice.vendor_name",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "ABC Company, Inc",
+      "normalized": {
+        "value": "abc company, inc",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        139,
+        155
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "vendor_match"
+    },
+    {
+      "name": "agreement.vendor_name",
+      "doc_id": "synthetic-ucsd-agreement-abc-15-3",
+      "raw": "ABC Company, Inc",
+      "normalized": {
+        "value": "abc company, inc",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        846,
+        862
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "vendor_match"
+    },
+    {
+      "name": "invoice.federal_id",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "12-65465879",
+      "normalized": {
+        "value": "12-65465879",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        194,
+        205
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "vendor_match"
+    },
+    {
+      "name": "agreement.federal_id",
+      "doc_id": "synthetic-ucsd-agreement-abc-15-3",
+      "raw": "12-65465879",
+      "normalized": {
+        "value": "12-65465879",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        876,
+        887
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "vendor_match"
+    },
+    {
+      "name": "invoice.services_authorized",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$6,575.00",
+      "normalized": {
+        "value": 6575.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        1546,
+        1555
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "remaining_tie_out"
+    },
+    {
+      "name": "invoice.services_previously_billed",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$2,000.00",
+      "normalized": {
+        "value": 2000.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        1663,
+        1672
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "invoice_total_vs_remaining"
+    },
+    {
+      "name": "invoice.services_this_invoice",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$500.00",
+      "normalized": {
+        "value": 500.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        1781,
+        1788
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "invoice_total_vs_remaining"
+    },
+    {
+      "name": "invoice.services_billed_to_date",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$2,500.00",
+      "normalized": {
+        "value": 2500.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        1896,
+        1905
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "remaining_tie_out"
+    },
+    {
+      "name": "invoice.services_remaining",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$4,000.00",
+      "normalized": {
+        "value": 4000.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        2013,
+        2022
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "remaining_tie_out"
+    },
+    {
+      "name": "agreement.services_remaining",
+      "doc_id": "synthetic-ucsd-agreement-abc-15-3",
+      "raw": "$375.00",
+      "normalized": {
+        "value": 375.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        2087,
+        2094
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "invoice_total_vs_remaining"
+    },
+    {
+      "name": "invoice.reimbursables_this_invoice",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$300.00",
+      "normalized": {
+        "value": 300.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        2714,
+        2721
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "totals"
+    },
+    {
+      "name": "invoice.grand_total",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": "$ 800.00",
+      "normalized": {
+        "value": 800.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        3064,
+        3072
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "totals"
+    },
+    {
+      "name": "remit_to.address",
+      "doc_id": "ucsd-consultant-invoice-sample",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "conflict",
+      "recon_group": "remit_to",
+      "candidates": [
+        {
+          "raw": "5646 University Way",
+          "page": 1,
+          "span": [
+            322,
+            341
+          ],
+          "bbox": null,
+          "doc_id": "ucsd-consultant-invoice-sample"
+        },
+        {
+          "raw": "1200 Harbor Drive, Suite 400",
+          "page": 1,
+          "span": [
+            982,
+            1010
+          ],
+          "bbox": null,
+          "doc_id": "synthetic-ucsd-agreement-abc-15-3"
+        }
+      ]
+    }
+  ],
+  "x_schema": "shared/answer-key.schema.json v0.7",
+  "x_recon_rules": "av/recon-rules.md"
+}

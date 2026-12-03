@@ -1,0 +1,434 @@
+{
+  "doc_id": "kohler-k24661",
+  "source_url": "https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-24661_spec_US-CA_Kohler_en.pdf",
+  "file_sha256": "d547a34536e81d72760ff661f96b12306be804a78719d73c5562edaf026ac98a",
+  "synthetic": false,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "fields": [
+    {
+      "name": "product_title",
+      "raw": "Tempered®\n                                                          Pull-down single-handle kitchen sink faucet",
+      "normalized": {
+        "value": "tempered pull-down single-handle kitchen sink faucet",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        100,
+        211
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains_key_core",
+      "x_accept": [
+        "pull-down single-handle kitchen sink faucet"
+      ],
+      "x_alt_places": [
+        {
+          "page": 1,
+          "span": [
+            168,
+            211
+          ]
+        },
+        {
+          "page": 2,
+          "span": [
+            168,
+            211
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brand",
+      "raw": "Kohler Co.",
+      "normalized": {
+        "value": "kohler",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        4099,
+        4109
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains",
+      "x_alt_places": [
+        {
+          "page": 1,
+          "span": [
+            1646,
+            1652
+          ]
+        },
+        {
+          "page": 1,
+          "span": [
+            2442,
+            2448
+          ]
+        },
+        {
+          "page": 1,
+          "span": [
+            2561,
+            2567
+          ]
+        },
+        {
+          "page": 1,
+          "span": [
+            4075,
+            4081
+          ]
+        },
+        {
+          "page": 2,
+          "span": [
+            2239,
+            2249
+          ]
+        }
+      ]
+    },
+    {
+      "name": "model_number",
+      "raw": "K-24661",
+      "normalized": {
+        "value": "k-24661",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        304,
+        311
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "exact",
+      "x_alt_places": [
+        {
+          "page": 2,
+          "span": [
+            305,
+            312
+          ]
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "raw": "VS    Vibrant® Stainless",
+      "normalized": {
+        "value": "vibrant stainless",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        3342,
+        3366
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    },
+    {
+      "name": "spout_reach",
+      "raw": "Spout reach:             7-7/8\" (200 mm)",
+      "normalized": {
+        "value": 7.875,
+        "unit": "in"
+      },
+      "page": 2,
+      "span": [
+        2163,
+        2203
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "number",
+      "x_alt_places": [
+        {
+          "page": 2,
+          "span": [
+            445,
+            451
+          ]
+        },
+        {
+          "page": 2,
+          "span": [
+            2188,
+            2194
+          ]
+        }
+      ]
+    },
+    {
+      "name": "overall_height",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": [
+        {
+          "raw": "15-7/16\"\n                                                                   (392 mm)",
+          "page": 2,
+          "span": [
+            621,
+            705
+          ],
+          "bbox": null
+        }
+      ]
+    },
+    {
+      "name": "flow_rate",
+      "raw": "1.5 gpm (5.7 lpm) maximum flow rate at 60 psi (4.14 bar)",
+      "normalized": {
+        "value": 1.5,
+        "unit": "gpm"
+      },
+      "page": 1,
+      "span": [
+        1939,
+        1995
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "number",
+      "x_alt_places": [
+        {
+          "page": 2,
+          "span": [
+            1892,
+            1940
+          ]
+        }
+      ]
+    },
+    {
+      "name": "material",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": [
+        {
+          "raw": "Premium metal construction for durability and reliability",
+          "page": 1,
+          "span": [
+            2381,
+            2438
+          ],
+          "bbox": null
+        }
+      ]
+    },
+    {
+      "name": "installation_holes",
+      "raw": "Single-hole installation",
+      "normalized": {
+        "value": "single-hole",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        2675,
+        2699
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains",
+      "x_accept": [
+        1,
+        "single hole",
+        "1 hole",
+        "one"
+      ]
+    },
+    {
+      "name": "sold_separately",
+      "raw": "three-hole escutcheon sold",
+      "normalized": {
+        "value": "three-hole escutcheon",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        2701,
+        2727
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains",
+      "x_note": "the line wraps: separately) sits on the next line under a second text column, so the raw covers only the first line"
+    },
+    {
+      "name": "accessibility_claim",
+      "raw": "ADA complaint for faucet handles only.",
+      "normalized": {
+        "value": "faucet handles only",
+        "unit": null
+      },
+      "page": 2,
+      "span": [
+        1853,
+        1891
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    },
+    {
+      "name": "accessibility_claim.install_condition",
+      "raw": "ADA, CSA B651 compliant when installed to",
+      "normalized": {
+        "value": "compliant when installed to the specific requirements",
+        "unit": null
+      },
+      "page": 2,
+      "span": [
+        2007,
+        2048
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains",
+      "x_note": "line continues 'the specific requirements of these regulations.' under a second column; raw covers the first line"
+    },
+    {
+      "name": "warranty",
+      "raw": "KOHLER® Faucet Lifetime Limited",
+      "normalized": {
+        "value": "lifetime limited",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        2561,
+        2592
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null,
+      "x_match": "contains"
+    },
+    {
+      "name": "product_weight",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": null
+    },
+    {
+      "name": "country_of_origin",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": null
+    },
+    {
+      "name": "care_instructions",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": null
+    }
+  ],
+  "x_meta": {
+    "author": "Zara Nova",
+    "grading": "self-graded: built and checked by the author, no second reader yet",
+    "built_at": "2026-11-30",
+    "target": "Kohler K-24661 kitchen faucet in finish code VS",
+    "key_rule": "present only when the text layer labels the value; table-cell spans cover the whole row line, so the place check confirms the row and the value check confirms the column",
+    "key_version": 2,
+    "schema": "v0.6",
+    "declared_at": "2026-11-30T11:00+03:00",
+    "changes_from_v1": [
+      "C1 absent fields page null",
+      "C2 multi-sentence rules split into one field per sub-rule"
+    ]
+  }
+}

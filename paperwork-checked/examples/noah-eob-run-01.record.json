@@ -1,0 +1,371 @@
+{
+ "doc_id": "cms-sample-part-b-msn-p2",
+ "source_url": "https://www.cms.gov/Medicare/Medicare-General-Information/MSN/Downloads/Sample-Part-B-Medicare-Summary-Notice.pdf#page=2",
+ "file_sha256": "34079e2b6eb4d987f05e35e70bb87ab9f482b663e83b2195106ef83f09882d2c",
+ "synthetic": true,
+ "text_layer": {
+  "tool": "pdftotext",
+  "version": "25.03.0",
+  "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+ },
+ "docs": [
+  {
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "file_sha256": "34079e2b6eb4d987f05e35e70bb87ab9f482b663e83b2195106ef83f09882d2c",
+   "source_url": "https://www.cms.gov/Medicare/Medicare-General-Information/MSN/Downloads/Sample-Part-B-Medicare-Summary-Notice.pdf#page=2",
+   "synthetic": false,
+   "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+   }
+  },
+  {
+   "doc_id": "synthetic-provider-statement-washington",
+   "file_sha256": "570584a686b6a8c4fc6ee353fbc27a6957a178c94a0242af2bf9958ea93238e3",
+   "source_url": "synthetic:built-for-PF-20261130-paperwork-checked",
+   "synthetic": true,
+   "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+   }
+  }
+ ],
+ "prompt_version": "noah-eob-vs-bill-v1",
+ "run_id": "run-20261201-eob-01",
+ "fields": [
+  {
+   "name": "msn.claim_number",
+   "status": "found",
+   "raw": "#02-10195-592-390",
+   "normalized": {
+    "value": 210195592390,
+    "unit": null
+   },
+   "page": 4,
+   "span": null,
+   "bbox": null,
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 4,
+   "x_model_doc_id": "cms-sample-part-b-msn-p2"
+  },
+  {
+   "name": "msn.date_of_service",
+   "status": "found",
+   "raw": "July 13, 2021",
+   "normalized": {
+    "value": "2021-07-13",
+    "unit": null
+   },
+   "page": 4,
+   "span": null,
+   "bbox": null,
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 4,
+   "x_model_doc_id": "cms-sample-part-b-msn-p2"
+  },
+  {
+   "name": "bill.date_of_service",
+   "status": "found",
+   "raw": "Date of service: 01/22/2020",
+   "normalized": {
+    "value": "2020-01-22",
+    "unit": null
+   },
+   "page": 1,
+   "span": [
+    334,
+    372
+   ],
+   "bbox": null,
+   "doc_id": "synthetic-provider-statement-washington",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 1,
+   "x_model_doc_id": "synthetic-provider-statement-washington"
+  },
+  {
+   "name": "msn.line_92014.max_you_may_be_billed",
+   "status": "found",
+   "raw": "$86.38",
+   "normalized": {
+    "value": 86.38,
+    "unit": "USD"
+   },
+   "page": 4,
+   "span": null,
+   "bbox": null,
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 4,
+   "x_model_doc_id": "cms-sample-part-b-msn-p2"
+  },
+  {
+   "name": "bill.line_92014.patient_balance",
+   "status": "found",
+   "raw": "Patient balance 121.55",
+   "normalized": {
+    "value": 121.55,
+    "unit": "USD"
+   },
+   "page": 1,
+   "span": null,
+   "bbox": null,
+   "doc_id": "synthetic-provider-statement-washington",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 1,
+   "x_model_doc_id": "synthetic-provider-statement-washington"
+  },
+  {
+   "name": "msn.line_17000.max_you_may_be_billed",
+   "status": "found",
+   "raw": "$68.56",
+   "normalized": {
+    "value": 68.56,
+    "unit": "USD"
+   },
+   "page": 4,
+   "span": null,
+   "bbox": null,
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 4,
+   "x_model_doc_id": "cms-sample-part-b-msn-p2"
+  },
+  {
+   "name": "bill.line_17000.patient_balance",
+   "status": "found",
+   "raw": "Patient balance 58.28",
+   "normalized": {
+    "value": 58.28,
+    "unit": "USD"
+   },
+   "page": 1,
+   "span": null,
+   "bbox": null,
+   "doc_id": "synthetic-provider-statement-washington",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 1,
+   "x_model_doc_id": "synthetic-provider-statement-washington"
+  },
+  {
+   "name": "msn.line_99213.max_you_may_billed",
+   "status": "not_in_document",
+   "raw": null,
+   "normalized": {
+    "value": null,
+    "unit": null
+   },
+   "page": null,
+   "span": null,
+   "bbox": null,
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": null,
+   "x_model_doc_id": "cms-sample-part-b-msn-p2"
+  },
+  {
+   "name": "bill.line_99213.patient_balance",
+   "status": "found",
+   "raw": "Patient balance 80.75",
+   "normalized": {
+    "value": 80.75,
+    "unit": "USD"
+   },
+   "page": 1,
+   "span": null,
+   "bbox": null,
+   "doc_id": "synthetic-provider-statement-washington",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 1,
+   "x_model_doc_id": "synthetic-provider-statement-washington"
+  },
+  {
+   "name": "msn.total_max_you_may_be_billed",
+   "status": "found",
+   "raw": "$90.15",
+   "normalized": {
+    "value": 90.15,
+    "unit": "USD"
+   },
+   "page": 4,
+   "span": null,
+   "bbox": null,
+   "doc_id": "cms-sample-part-b-msn-p2",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 4,
+   "x_model_doc_id": "cms-sample-part-b-msn-p2"
+  },
+  {
+   "name": "bill.amount_due",
+   "status": "found",
+   "raw": "Amount due now: $260.58",
+   "normalized": {
+    "value": 260.58,
+    "unit": "USD"
+   },
+   "page": 1,
+   "span": [
+    932,
+    965
+   ],
+   "bbox": null,
+   "doc_id": "synthetic-provider-statement-washington",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 1,
+   "x_model_doc_id": "synthetic-provider-statement-washington"
+  },
+  {
+   "name": "bill.insurance_on_file",
+   "status": "found",
+   "raw": "Insurance on file: SELF-PAY",
+   "normalized": {
+    "value": "self-pay",
+    "unit": null
+   },
+   "page": 1,
+   "span": [
+    373,
+    409
+   ],
+   "bbox": null,
+   "doc_id": "synthetic-provider-statement-washington",
+   "confidence": null,
+   "review": null,
+   "candidates": null,
+   "x_model_page": 1,
+   "x_model_doc_id": "synthetic-provider-statement-washington"
+  },
+  {
+   "name": "check.date_of_service",
+   "status": "conflict",
+   "raw": null,
+   "normalized": {
+    "value": null,
+    "unit": null
+   },
+   "page": null,
+   "span": null,
+   "bbox": null,
+   "doc_id": null,
+   "confidence": null,
+   "review": null,
+   "candidates": [
+    {
+     "raw": "July 13, 2021",
+     "page": 4,
+     "span": null,
+     "bbox": null,
+     "doc_id": "cms-sample-part-b-msn-p2"
+    },
+    {
+     "raw": "Date of service: 01/22/2020",
+     "page": 1,
+     "span": [
+      334,
+      372
+     ],
+     "bbox": null,
+     "doc_id": "synthetic-provider-statement-washington"
+    }
+   ],
+   "x_model_page": null,
+   "x_model_doc_id": null
+  },
+  {
+   "name": "check.line_92014.patient_owes",
+   "status": "conflict",
+   "raw": null,
+   "normalized": {
+    "value": null,
+    "unit": null
+   },
+   "page": null,
+   "span": null,
+   "bbox": null,
+   "doc_id": null,
+   "confidence": null,
+   "review": null,
+   "candidates": [
+    {
+     "raw": "$86.38",
+     "page": 4,
+     "span": null,
+     "bbox": null,
+     "doc_id": "cms-sample-part-b-msn-p2"
+    },
+    {
+     "raw": "Patient balance 121.55",
+     "page": 1,
+     "span": null,
+     "bbox": null,
+     "doc_id": "synthetic-provider-statement-washington"
+    }
+   ],
+   "x_model_page": null,
+   "x_model_doc_id": null
+  },
+  {
+   "name": "check.total_patient_owes",
+   "status": "conflict",
+   "raw": null,
+   "normalized": {
+    "value": null,
+    "unit": null
+   },
+   "page": null,
+   "span": null,
+   "bbox": null,
+   "doc_id": null,
+   "confidence": null,
+   "review": null,
+   "candidates": [
+    {
+     "raw": "$90.15",
+     "page": 4,
+     "span": null,
+     "bbox": null,
+     "doc_id": "cms-sample-part-b-msn-p2"
+    },
+    {
+     "raw": "Amount due now: $260.58",
+     "page": 1,
+     "span": [
+      932,
+      965
+     ],
+     "bbox": null,
+     "doc_id": "synthetic-provider-statement-washington"
+    }
+   ],
+   "x_model_page": null,
+   "x_model_doc_id": null
+  }
+ ],
+ "x_schema": "shared/answer-key.schema.json v0.8",
+ "x_pair": "eob"
+}

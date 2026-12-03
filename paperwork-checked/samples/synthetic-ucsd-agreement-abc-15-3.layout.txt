@@ -1,0 +1,52 @@
+SYNTHETIC DOCUMENT
+Built for a paperwork-check test from amounts printed on the UCSD Consultant Invoice Form sample (effective September 18, 2023).
+This is not a University of California record. Planted mismatches are marked [PLANTED]. synthetic: true
+
+
+
+
+Professional Services Agreement and Authorization Record (as on file)
+
+
+Agreement #: ABC-15-33           [PLANTED]
+Planted wrong-agreement-number variant. The official invoice cites a different agreement number.
+
+Authorization #: ABC-15-3.1
+Agreement date: January 15, 2023                                                      (constructed for this test)
+
+Authorization window: January 15, 2023 through December 31, 2023
+                                                                                                                         (constructed for this test)
+
+Vendor legal name: ABC Company, Inc
+Federal ID#: 12-65465879
+UCSD Project: 4896 Muir Biology Third Floor Renovation (954898)
+
+Remittance address (on file)
+1200 Harbor Drive, Suite 400                                [PLANTED]
+San Diego, CA 92101
+Planted remit-to change. The official invoice remits to a different street address and ZIP code.
+A person must confirm any remit-to or bank change on a contact already in the supplier record, never one printed only on the invoice.
+
+Services                                                                                                                Amount
+
+  Original authorized agreement (w/o reimb):                                                                          $6,500.00
+  Total authorized changes:                                                                                                 $75.00
+  Total authorized services:                                                                                          $6,575.00
+  Previously billed (as on file, excluding a current invoice):                                                        $6,200.00         [PLANTED]
+
+  Authorized services remaining:                                                                                         $375.00        [PLANTED]
+  Planted over-remainder. The official invoice services amount for this period would exceed the remaining amount on file.
+
+Reimbursables                                                                                                           Amount
+
+  Original authorized agreement:                                                                                         $650.00
+  Total authorized changes:                                                                                                 $50.00
+  Total authorized reimbursables:                                                                                        $700.00
+  Previously billed (as on file, excluding a current invoice):                                                           $200.00
+  Authorized reimbursables remaining:                                                                                    $500.00
+
+
+
+
+SYNTHETIC · synthetic: true · PF-20261130-paperwork-checked · not a UCSD record · page 1 of 1
+

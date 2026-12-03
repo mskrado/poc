@@ -1,0 +1,380 @@
+{
+  "doc_id": "cms-sample-part-b-msn-p2",
+  "source_url": "https://www.cms.gov/Medicare/Medicare-General-Information/MSN/Downloads/Sample-Part-B-Medicare-Summary-Notice.pdf#page=2",
+  "file_sha256": "34079e2b6eb4d987f05e35e70bb87ab9f482b663e83b2195106ef83f09882d2c",
+  "synthetic": true,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "docs": [
+    {
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "file_sha256": "34079e2b6eb4d987f05e35e70bb87ab9f482b663e83b2195106ef83f09882d2c",
+      "source_url": "https://www.cms.gov/Medicare/Medicare-General-Information/MSN/Downloads/Sample-Part-B-Medicare-Summary-Notice.pdf#page=2",
+      "synthetic": false,
+      "text_layer": {
+        "tool": "pdftotext",
+        "version": "25.03.0",
+        "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+      }
+    },
+    {
+      "doc_id": "synthetic-provider-statement-washington",
+      "file_sha256": "570584a686b6a8c4fc6ee353fbc27a6957a178c94a0242af2bf9958ea93238e3",
+      "source_url": "synthetic:built-for-PF-20261130-paperwork-checked",
+      "synthetic": true,
+      "text_layer": {
+        "tool": "pdftotext",
+        "version": "25.03.0",
+        "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "msn.claim_number",
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "raw": "02-10195-592-390",
+      "normalized": {
+        "value": "02-10195-592-390",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        24546,
+        24562
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "claim"
+    },
+    {
+      "name": "msn.date_of_service",
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "raw": "January 21, 2020",
+      "normalized": {
+        "value": "2020-01-21",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        20561,
+        20577
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "dates"
+    },
+    {
+      "name": "bill.date_of_service",
+      "doc_id": "synthetic-provider-statement-washington",
+      "raw": "01/22/2020",
+      "normalized": {
+        "value": "2020-01-22",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        362,
+        372
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "dates"
+    },
+    {
+      "name": "msn.line_92014.max_you_may_be_billed",
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "raw": "$21.59",
+      "normalized": {
+        "value": 21.59,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        22973,
+        22979
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "line_92014"
+    },
+    {
+      "name": "bill.line_92014.patient_balance",
+      "doc_id": "synthetic-provider-statement-washington",
+      "raw": "121.55",
+      "normalized": {
+        "value": 121.55,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        656,
+        662
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "line_92014"
+    },
+    {
+      "name": "msn.line_17000.max_you_may_be_billed",
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "raw": "68.56",
+      "normalized": {
+        "value": 68.56,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        24237,
+        24242
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "line_17000"
+    },
+    {
+      "name": "bill.line_17000.patient_balance",
+      "doc_id": "synthetic-provider-statement-washington",
+      "raw": "58.28",
+      "normalized": {
+        "value": 58.28,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        757,
+        762
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "line_17000"
+    },
+    {
+      "name": "msn.line_99213.max_you_may_be_billed",
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "absent",
+      "recon_group": "line_99213",
+      "candidates": null
+    },
+    {
+      "name": "bill.line_99213.patient_balance",
+      "doc_id": "synthetic-provider-statement-washington",
+      "raw": "80.75",
+      "normalized": {
+        "value": 80.75,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        857,
+        862
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "line_99213"
+    },
+    {
+      "name": "msn.total_max_you_may_be_billed",
+      "doc_id": "cms-sample-part-b-msn-p2",
+      "raw": "$90.15",
+      "normalized": {
+        "value": 90.15,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        24637,
+        24643
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "totals"
+    },
+    {
+      "name": "bill.amount_due",
+      "doc_id": "synthetic-provider-statement-washington",
+      "raw": "$260.58",
+      "normalized": {
+        "value": 260.58,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        958,
+        965
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "totals"
+    },
+    {
+      "name": "bill.insurance_on_file",
+      "doc_id": "synthetic-provider-statement-washington",
+      "raw": "SELF-PAY",
+      "normalized": {
+        "value": "self-pay",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        401,
+        409
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "payer"
+    },
+    {
+      "name": "check.date_of_service",
+      "doc_id": null,
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "conflict",
+      "recon_group": "dates",
+      "candidates": [
+        {
+          "raw": "January 21, 2020",
+          "page": 1,
+          "span": [
+            20561,
+            20577
+          ],
+          "bbox": null,
+          "doc_id": "cms-sample-part-b-msn-p2"
+        },
+        {
+          "raw": "01/22/2020",
+          "page": 1,
+          "span": [
+            362,
+            372
+          ],
+          "bbox": null,
+          "doc_id": "synthetic-provider-statement-washington"
+        }
+      ]
+    },
+    {
+      "name": "check.line_92014.patient_owes",
+      "doc_id": null,
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "conflict",
+      "recon_group": "line_92014",
+      "candidates": [
+        {
+          "raw": "$21.59",
+          "page": 1,
+          "span": [
+            22973,
+            22979
+          ],
+          "bbox": null,
+          "doc_id": "cms-sample-part-b-msn-p2"
+        },
+        {
+          "raw": "121.55",
+          "page": 1,
+          "span": [
+            656,
+            662
+          ],
+          "bbox": null,
+          "doc_id": "synthetic-provider-statement-washington"
+        }
+      ]
+    },
+    {
+      "name": "check.total_patient_owes",
+      "doc_id": null,
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "conflict",
+      "recon_group": "totals",
+      "candidates": [
+        {
+          "raw": "$90.15",
+          "page": 1,
+          "span": [
+            24637,
+            24643
+          ],
+          "bbox": null,
+          "doc_id": "cms-sample-part-b-msn-p2"
+        },
+        {
+          "raw": "$260.58",
+          "page": 1,
+          "span": [
+            958,
+            965
+          ],
+          "bbox": null,
+          "doc_id": "synthetic-provider-statement-washington"
+        }
+      ]
+    }
+  ],
+  "x_schema": "shared/answer-key.schema.json v0.8",
+  "x_recon_rules": "noah/recon-rules.md",
+  "x_note": "MSN doc is page 2 of the CMS sample PDF (the notice itself), cut with pdfseparate; pages 3-6 are CMS's annotated explainer and were not sent."
+}

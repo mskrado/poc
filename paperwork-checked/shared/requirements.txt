@@ -1,0 +1,11 @@
+# Direct third-party import of shared/score.py and shared/test_score.py:
+#   jsonschema (optional in score.py; required here so records are validated
+#   against the schema, not only the scorer's fallback structural check).
+# Pins below are the exact versions installed into
+# a clean virtualenv (Python 3.13.5).
+# System tools, not pip: pdftotext 25.03.0, LibreOffice soffice, pdfunite.
+jsonschema==4.23.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1

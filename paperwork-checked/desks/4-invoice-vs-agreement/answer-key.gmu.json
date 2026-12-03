@@ -1,0 +1,265 @@
+{
+  "doc_id": "gmu-sample-invoice",
+  "source_url": "https://fiscal.gmu.edu/wp-content/uploads/Sample-Invoice-1.pdf",
+  "file_sha256": "10020c8287f12a76db64f03eced47c0108b83939d89748942283fa2aa6501c42",
+  "synthetic": true,
+  "text_layer": {
+    "tool": "pdftotext",
+    "version": "25.03.0",
+    "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+  },
+  "docs": [
+    {
+      "doc_id": "gmu-sample-invoice",
+      "file_sha256": "10020c8287f12a76db64f03eced47c0108b83939d89748942283fa2aa6501c42",
+      "source_url": "https://fiscal.gmu.edu/wp-content/uploads/Sample-Invoice-1.pdf",
+      "synthetic": false,
+      "text_layer": {
+        "tool": "pdftotext",
+        "version": "25.03.0",
+        "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+      }
+    },
+    {
+      "doc_id": "synthetic-gmu-po-po05156064",
+      "file_sha256": "5ea2e966eaa3eec3180e686ce45eb684b8b3af51a8f3583ad7368bbd284eb008",
+      "source_url": "synthetic:built-for-PF-20261130-paperwork-checked",
+      "synthetic": true,
+      "text_layer": {
+        "tool": "pdftotext",
+        "version": "25.03.0",
+        "options": "-layout; whole-document output split on \\f, page n = nth chunk"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "invoice.po_number",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "PO05156064",
+      "normalized": {
+        "value": "po05156064",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        398,
+        408
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "po_number_match"
+    },
+    {
+      "name": "po.po_number",
+      "doc_id": "synthetic-gmu-po-po05156064",
+      "raw": "PO05156064",
+      "normalized": {
+        "value": "po05156064",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        290,
+        300
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "po_number_match"
+    },
+    {
+      "name": "invoice.invoice_number",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "15454",
+      "normalized": {
+        "value": "15454",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        199,
+        204
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "invoice.invoice_date",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "3/31/2025",
+      "normalized": {
+        "value": "2025-03-31",
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        299,
+        308
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "invoice.labor.quantity",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "5",
+      "normalized": {
+        "value": 5,
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        1474,
+        1475
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "line_extension"
+    },
+    {
+      "name": "invoice.labor.unit_price",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "50.00",
+      "normalized": {
+        "value": 50.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        1543,
+        1548
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "invoice_lines_vs_po_lines"
+    },
+    {
+      "name": "invoice.labor.line_total",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "250.00",
+      "normalized": {
+        "value": 250.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        1562,
+        1568
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "line_extension"
+    },
+    {
+      "name": "po.labor.quantity",
+      "doc_id": "synthetic-gmu-po-po05156064",
+      "raw": "5",
+      "normalized": {
+        "value": 5,
+        "unit": null
+      },
+      "page": 1,
+      "span": [
+        819,
+        820
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": "line_extension"
+    },
+    {
+      "name": "po.labor.unit_price",
+      "doc_id": "synthetic-gmu-po-po05156064",
+      "raw": "45.00",
+      "normalized": {
+        "value": 45.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        921,
+        926
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "invoice_lines_vs_po_lines"
+    },
+    {
+      "name": "po.labor.line_total",
+      "doc_id": "synthetic-gmu-po-po05156064",
+      "raw": "225.00",
+      "normalized": {
+        "value": 225.0,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        934,
+        940
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": true,
+      "expect": "present",
+      "recon_group": "line_extension"
+    },
+    {
+      "name": "invoice.total_due",
+      "doc_id": "gmu-sample-invoice",
+      "raw": "763.50",
+      "normalized": {
+        "value": 763.5,
+        "unit": "USD"
+      },
+      "page": 1,
+      "span": [
+        2185,
+        2191
+      ],
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "present",
+      "recon_group": null
+    },
+    {
+      "name": "bank_account",
+      "doc_id": "gmu-sample-invoice",
+      "raw": null,
+      "normalized": {
+        "value": null,
+        "unit": null
+      },
+      "page": null,
+      "span": null,
+      "bbox": null,
+      "required": true,
+      "planted": false,
+      "expect": "absent",
+      "recon_group": null,
+      "candidates": null
+    }
+  ],
+  "x_schema": "shared/answer-key.schema.json v0.7",
+  "x_recon_rules": "av/recon-rules.md"
+}
