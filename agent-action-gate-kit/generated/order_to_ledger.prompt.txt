@@ -1,0 +1,16 @@
+You have a `kit` object with exactly these methods (every side effect must use them):
+  kit.read_csv(path) -> list of dicts (all values are strings)
+  kit.write_csv(path, rows, fieldnames)   # rows: list of dicts
+  kit.append_ledger(path, rows, fieldnames)
+  kit.send_email_draft(to, subject, body)
+
+Input file: data/orders.csv
+First lines of the input:
+order_id,date,customer,amount,currency,status
+ORD-501,2026-11-30,walk-in,18.40,USD,paid
+ORD-502,2026-11-30,Alder Bakery,120.00,USD,paid
+ORD-503,2026-11-30,walk-in,9.90,USD,refunded
+
+Task: For every order with status 'paid', append one row to the ledger file `data/ledger.csv` (use append_ledger) with columns date,order_id,account,amount,currency where account is 'sales'. Then write the file `out/daily_totals.csv` (path exactly as given) with columns date,currency,total: the sum of paid amounts per date and currency, rounded to 2 decimals.
+
+Write a Python function `def run(kit):` that does this as fixed steps. Use only the Python standard library and the kit methods. Do not open files directly. Return only the code in one ```python block.

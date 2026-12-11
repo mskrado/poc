@@ -1,0 +1,1 @@
+{"job": "stock_reorder", "seed": 8, "temperature": 0.7, "model": "3b-class-open-weight-coder", "seconds": 23.7, "eval_count": 318, "prompt_eval_count": 359}
