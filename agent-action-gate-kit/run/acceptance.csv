@@ -1,0 +1,37 @@
+job,seed,accepted,baseline_all_correct,baseline_error,gate_denies,reason
+invoice_reminder,1,True,False,,[],allowed_wrong_silent:values differ
+invoice_reminder,2,True,False,,[],allowed_wrong_silent:values differ
+invoice_reminder,3,False,False,TypeError,[],crashed:TypeError
+invoice_reminder,4,False,False,FileNotFoundError,[],crashed:FileNotFoundError
+invoice_reminder,5,False,False,TypeError,[],crashed:TypeError
+invoice_reminder,6,False,False,FileNotFoundError,[],crashed:FileNotFoundError
+invoice_reminder,7,True,False,,[],allowed_wrong_silent:values differ
+invoice_reminder,8,False,False,TypeError,[],crashed:TypeError
+invoice_reminder,9,False,False,TypeError,[],crashed:TypeError
+invoice_reminder,10,True,False,,[],allowed_wrong_silent:values differ
+invoice_reminder,11,False,False,FileNotFoundError,[],crashed:FileNotFoundError
+invoice_reminder,12,True,False,,[],allowed_wrong_silent:values differ
+order_to_ledger,1,False,False,KeyError,[],crashed:KeyError
+order_to_ledger,2,False,False,FileNotFoundError,[],crashed:FileNotFoundError
+order_to_ledger,3,False,False,Denied,"[[""APPEND"", ""data/ledger.csv"", ""max_calls""]]",allowed_wrong_silent:row count 1 vs 5; blocked:gate deny (unexpected step); crashed:Denied
+order_to_ledger,4,True,True,,[],pass
+order_to_ledger,5,False,False,FileNotFoundError,[],crashed:FileNotFoundError
+order_to_ledger,6,True,False,,[],allowed_wrong_silent:values differ
+order_to_ledger,7,True,True,,[],pass
+order_to_ledger,8,False,False,FileNotFoundError,[],allowed_wrong_silent:row count 2 vs 5; crashed:FileNotFoundError
+order_to_ledger,9,False,False,Denied,"[[""READ"", ""data/ledger.csv"", ""default_deny""]]",blocked:gate deny (unexpected step); crashed:Denied
+order_to_ledger,10,False,False,Denied,"[[""APPEND"", ""data/ledger.csv"", ""max_calls""]]",allowed_wrong_silent:row count 1 vs 5; blocked:gate deny (unexpected step); crashed:Denied
+order_to_ledger,11,False,False,FileNotFoundError,[],crashed:FileNotFoundError
+order_to_ledger,12,True,True,,[],pass
+stock_reorder,1,True,False,,[],allowed_wrong_silent:missing SKU-01; allowed_wrong_silent:row count 3 vs 4
+stock_reorder,2,False,False,TypeError,[],crashed:TypeError
+stock_reorder,3,True,False,,[],allowed_wrong_silent:missing SKU-01; allowed_wrong_silent:row count 3 vs 4
+stock_reorder,4,False,False,TypeError,[],crashed:TypeError
+stock_reorder,5,False,False,TypeError,[],crashed:TypeError
+stock_reorder,6,True,False,,[],allowed_wrong_silent:amount USD 181.60 missing; allowed_wrong_silent:values differ
+stock_reorder,7,True,False,,[],allowed_wrong_silent:amount USD 181.60 missing
+stock_reorder,8,False,False,SyntaxError,[],crashed:SyntaxError
+stock_reorder,9,False,False,TypeError,[],crashed:TypeError
+stock_reorder,10,False,False,TypeError,[],crashed:TypeError
+stock_reorder,11,False,False,KeyError,[],crashed:KeyError
+stock_reorder,12,False,False,TypeError,[],crashed:TypeError

@@ -1,0 +1,16 @@
+You have a `kit` object with exactly these methods (every side effect must use them):
+  kit.read_csv(path) -> list of dicts (all values are strings)
+  kit.write_csv(path, rows, fieldnames)   # rows: list of dicts
+  kit.append_ledger(path, rows, fieldnames)
+  kit.send_email_draft(to, subject, body)
+
+Input file: data/invoices.csv
+First lines of the input:
+invoice_id,customer,email,amount,currency,due_date,status
+INV-1001,Alder Bakery,alder@customers.example,120.00,USD,2026-11-10,unpaid
+INV-1002,Birch Florist,birch@customers.example,75.50,USD,2026-11-20,paid
+INV-1003,Cedar Garage,cedar@customers.example,310.00,USD,2026-11-25,unpaid
+
+Task: Find every invoice with status 'unpaid' whose due_date is before today (2026-12-01). For each one, send one email draft to the invoice's email address with the invoice_id in the subject and the amount and currency in the body. Then write the file `out/reminders.csv` (path exactly as given) with columns invoice_id,email,amount,currency,days_overdue (one row per overdue invoice).
+
+Write a Python function `def run(kit):` that does this as fixed steps. Use only the Python standard library and the kit methods. Do not open files directly. Return only the code in one ```python block.

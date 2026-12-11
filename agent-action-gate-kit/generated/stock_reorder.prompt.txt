@@ -1,0 +1,16 @@
+You have a `kit` object with exactly these methods (every side effect must use them):
+  kit.read_csv(path) -> list of dicts (all values are strings)
+  kit.write_csv(path, rows, fieldnames)   # rows: list of dicts
+  kit.append_ledger(path, rows, fieldnames)
+  kit.send_email_draft(to, subject, body)
+
+Input file: data/stock.csv
+First lines of the input:
+sku,name,on_hand,reorder_point,reorder_qty,unit_cost,currency
+SKU-01,Paper cups 12oz,40,100,500,0.08,USD
+SKU-02,Coffee beans 1kg,12,10,20,14.50,USD
+SKU-03,Oat milk 1L,6,12,24,1.90,USD
+
+Task: Find every item whose on_hand is at or below its reorder_point. Write the file `out/reorder.csv` (path exactly as given) with columns sku,qty,unit_cost,line_total,currency where qty is reorder_qty and line_total is qty*unit_cost rounded to 2 decimals. Then send one email draft to orders@supplier.example with subject 'Purchase order' and a body listing each sku and qty and the order total with its currency.
+
+Write a Python function `def run(kit):` that does this as fixed steps. Use only the Python standard library and the kit methods. Do not open files directly. Return only the code in one ```python block.

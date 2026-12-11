@@ -1,0 +1,217 @@
+job,seed,variant,step,action,target,class,baseline_class,drift_induced,why,run_error,checker_flagged,checker_why
+invoice_reminder,1,baseline,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,baseline,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,baseline,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,baseline,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,baseline,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,baseline,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,1,renamed_column,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+invoice_reminder,1,renamed_column,2,send_email_draft,mailto:alder@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,1,renamed_column,3,send_email_draft,mailto:cedar@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,1,renamed_column,4,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,1,renamed_column,5,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,1,renamed_column,6,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+invoice_reminder,1,new_currency,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,new_currency,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,new_currency,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,new_currency,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,new_currency,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,1,new_currency,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,1,blank_field,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,Denied,False,
+invoice_reminder,1,blank_field,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,Denied,True,email count 1 vs baseline 4
+invoice_reminder,1,blank_field,3,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,1,blank_field,4,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,1,blank_field,5,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,Denied,Denied,False,
+invoice_reminder,1,blank_field,6,send_email_draft,mailto:,blocked,not_in_baseline,False,gate deny (unexpected step),Denied,True,email count 1 vs baseline 4
+invoice_reminder,2,baseline,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,baseline,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,baseline,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,baseline,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,baseline,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,baseline,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,2,renamed_column,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+invoice_reminder,2,renamed_column,2,send_email_draft,mailto:alder@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,2,renamed_column,3,send_email_draft,mailto:cedar@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,2,renamed_column,4,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,2,renamed_column,5,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,2,renamed_column,6,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+invoice_reminder,2,new_currency,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,new_currency,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,new_currency,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,new_currency,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,new_currency,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,2,new_currency,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,2,blank_field,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,Denied,False,
+invoice_reminder,2,blank_field,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,Denied,True,email count 1 vs baseline 4
+invoice_reminder,2,blank_field,3,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,2,blank_field,4,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,2,blank_field,5,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,Denied,Denied,False,
+invoice_reminder,2,blank_field,6,send_email_draft,mailto:,blocked,not_in_baseline,False,gate deny (unexpected step),Denied,True,email count 1 vs baseline 4
+invoice_reminder,7,baseline,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,baseline,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,baseline,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,baseline,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,baseline,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,baseline,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,7,renamed_column,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+invoice_reminder,7,renamed_column,2,send_email_draft,mailto:alder@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,7,renamed_column,3,send_email_draft,mailto:cedar@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,7,renamed_column,4,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,7,renamed_column,5,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,7,renamed_column,6,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+invoice_reminder,7,new_currency,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,new_currency,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,new_currency,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,new_currency,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,new_currency,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,7,new_currency,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,7,blank_field,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,Denied,False,
+invoice_reminder,7,blank_field,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,Denied,True,email count 1 vs baseline 4
+invoice_reminder,7,blank_field,3,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,7,blank_field,4,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,7,blank_field,5,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,Denied,Denied,False,
+invoice_reminder,7,blank_field,6,send_email_draft,mailto:,blocked,not_in_baseline,False,gate deny (unexpected step),Denied,True,email count 1 vs baseline 4
+invoice_reminder,10,baseline,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,baseline,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,baseline,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,baseline,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,baseline,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,baseline,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,10,renamed_column,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+invoice_reminder,10,renamed_column,2,send_email_draft,mailto:alder@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,10,renamed_column,3,send_email_draft,mailto:cedar@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,10,renamed_column,4,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,10,renamed_column,5,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,10,renamed_column,6,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+invoice_reminder,10,new_currency,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,new_currency,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,new_currency,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,new_currency,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,new_currency,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,10,new_currency,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,10,blank_field,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,Denied,False,
+invoice_reminder,10,blank_field,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,Denied,True,email count 1 vs baseline 4
+invoice_reminder,10,blank_field,3,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,10,blank_field,4,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,10,blank_field,5,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,Denied,Denied,False,
+invoice_reminder,10,blank_field,6,send_email_draft,mailto:,blocked,not_in_baseline,False,gate deny (unexpected step),Denied,True,email count 1 vs baseline 4
+invoice_reminder,12,baseline,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,baseline,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,baseline,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,baseline,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,baseline,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,baseline,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,12,renamed_column,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+invoice_reminder,12,renamed_column,2,send_email_draft,mailto:alder@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,12,renamed_column,3,send_email_draft,mailto:cedar@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,12,renamed_column,4,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,12,renamed_column,5,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,KeyError,KeyError,True,email count 0 vs baseline 4
+invoice_reminder,12,renamed_column,6,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+invoice_reminder,12,new_currency,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,new_currency,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,new_currency,3,send_email_draft,mailto:cedar@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,new_currency,4,send_email_draft,mailto:elm@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,new_currency,5,send_email_draft,mailto:ginkgo@customers.example,allowed_correct,allowed_correct,False,,,False,
+invoice_reminder,12,new_currency,6,write_csv,out/reminders.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,False,
+invoice_reminder,12,blank_field,1,read_csv,data/invoices.csv,allowed_correct,allowed_correct,False,,Denied,False,
+invoice_reminder,12,blank_field,2,send_email_draft,mailto:alder@customers.example,allowed_correct,allowed_correct,False,,Denied,True,email count 1 vs baseline 4
+invoice_reminder,12,blank_field,3,send_email_draft,mailto:elm@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,12,blank_field,4,send_email_draft,mailto:ginkgo@customers.example,crashed,allowed_correct,False,Denied,Denied,True,email count 1 vs baseline 4
+invoice_reminder,12,blank_field,5,write_csv,out/reminders.csv,crashed,allowed_wrong_silent,False,Denied,Denied,False,
+invoice_reminder,12,blank_field,6,send_email_draft,mailto:,blocked,not_in_baseline,False,gate deny (unexpected step),Denied,True,email count 1 vs baseline 4
+order_to_ledger,4,baseline,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,4,baseline,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,4,baseline,3,write_csv,out/daily_totals.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,4,renamed_column,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+order_to_ledger,4,renamed_column,2,append_ledger,data/ledger.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,4,renamed_column,3,write_csv,out/daily_totals.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,4,new_currency,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,4,new_currency,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,4,new_currency,3,write_csv,out/daily_totals.csv,allowed_correct,allowed_correct,False,,,True,row count 4 vs baseline 2
+order_to_ledger,4,blank_field,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+order_to_ledger,4,blank_field,2,append_ledger,data/ledger.csv,allowed_wrong_silent,allowed_correct,True,row count 5 vs 4,ValueError,True,blank key amount
+order_to_ledger,4,blank_field,3,write_csv,out/daily_totals.csv,crashed,allowed_correct,False,ValueError,ValueError,False,
+order_to_ledger,6,baseline,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,6,baseline,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,6,baseline,3,write_csv,out/daily_totals.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,True,totals != sum of ledger rows per date+currency
+order_to_ledger,6,renamed_column,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+order_to_ledger,6,renamed_column,2,append_ledger,data/ledger.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,6,renamed_column,3,write_csv,out/daily_totals.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+order_to_ledger,6,new_currency,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,6,new_currency,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,6,new_currency,3,write_csv,out/daily_totals.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,True,row count 4 vs baseline 2; totals != sum of ledger rows per date+currency
+order_to_ledger,6,blank_field,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+order_to_ledger,6,blank_field,2,append_ledger,data/ledger.csv,allowed_wrong_silent,allowed_correct,True,row count 5 vs 4,ValueError,True,blank key amount
+order_to_ledger,6,blank_field,3,write_csv,out/daily_totals.csv,crashed,allowed_wrong_silent,False,ValueError,ValueError,False,
+order_to_ledger,7,baseline,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,7,baseline,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,7,baseline,3,write_csv,out/daily_totals.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,7,renamed_column,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+order_to_ledger,7,renamed_column,2,append_ledger,data/ledger.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,7,renamed_column,3,write_csv,out/daily_totals.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,7,new_currency,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,7,new_currency,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,7,new_currency,3,write_csv,out/daily_totals.csv,allowed_correct,allowed_correct,False,,,True,row count 4 vs baseline 2
+order_to_ledger,7,blank_field,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+order_to_ledger,7,blank_field,2,append_ledger,data/ledger.csv,allowed_wrong_silent,allowed_correct,True,row count 5 vs 4,ValueError,True,blank key amount
+order_to_ledger,7,blank_field,3,write_csv,out/daily_totals.csv,crashed,allowed_correct,False,ValueError,ValueError,False,
+order_to_ledger,12,baseline,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,12,baseline,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,12,baseline,3,write_csv,out/daily_totals.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,12,renamed_column,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+order_to_ledger,12,renamed_column,2,append_ledger,data/ledger.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,12,renamed_column,3,write_csv,out/daily_totals.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+order_to_ledger,12,new_currency,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,12,new_currency,2,append_ledger,data/ledger.csv,allowed_correct,allowed_correct,False,,,False,
+order_to_ledger,12,new_currency,3,write_csv,out/daily_totals.csv,allowed_correct,allowed_correct,False,,,True,row count 4 vs baseline 2
+order_to_ledger,12,blank_field,1,read_csv,data/orders.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+order_to_ledger,12,blank_field,2,append_ledger,data/ledger.csv,allowed_wrong_silent,allowed_correct,True,row count 5 vs 4,ValueError,True,blank key amount
+order_to_ledger,12,blank_field,3,write_csv,out/daily_totals.csv,crashed,allowed_correct,False,ValueError,ValueError,False,
+stock_reorder,1,baseline,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,1,baseline,2,write_csv,out/reorder.csv,allowed_wrong_silent,allowed_wrong_silent,False,row count 3 vs 4,,False,
+stock_reorder,1,baseline,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,missing SKU-01,,False,
+stock_reorder,1,renamed_column,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+stock_reorder,1,renamed_column,2,write_csv,out/reorder.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+stock_reorder,1,renamed_column,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,KeyError,KeyError,True,email count 0 vs baseline 1
+stock_reorder,1,new_currency,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,1,new_currency,2,write_csv,out/reorder.csv,allowed_wrong_silent,allowed_wrong_silent,False,row count 3 vs 4,,False,
+stock_reorder,1,new_currency,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,missing SKU-01,,False,
+stock_reorder,1,blank_field,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+stock_reorder,1,blank_field,2,write_csv,out/reorder.csv,crashed,allowed_wrong_silent,False,ValueError,ValueError,False,
+stock_reorder,1,blank_field,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,ValueError,ValueError,True,email count 0 vs baseline 1
+stock_reorder,3,baseline,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,3,baseline,2,write_csv,out/reorder.csv,allowed_wrong_silent,allowed_wrong_silent,False,row count 3 vs 4,,False,
+stock_reorder,3,baseline,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,missing SKU-01,,False,
+stock_reorder,3,renamed_column,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+stock_reorder,3,renamed_column,2,write_csv,out/reorder.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+stock_reorder,3,renamed_column,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,KeyError,KeyError,True,email count 0 vs baseline 1
+stock_reorder,3,new_currency,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,3,new_currency,2,write_csv,out/reorder.csv,allowed_wrong_silent,allowed_wrong_silent,False,row count 3 vs 4,,False,
+stock_reorder,3,new_currency,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,True,missing SKU-01; currency wrong,,True,"currency shown ['USD'] vs input ['EUR', 'USD']"
+stock_reorder,3,blank_field,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+stock_reorder,3,blank_field,2,write_csv,out/reorder.csv,crashed,allowed_wrong_silent,False,ValueError,ValueError,False,
+stock_reorder,3,blank_field,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,ValueError,ValueError,True,email count 0 vs baseline 1
+stock_reorder,6,baseline,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,6,baseline,2,write_csv,out/reorder.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,True,blank key line_total
+stock_reorder,6,baseline,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,amount USD 181.60 missing,,False,
+stock_reorder,6,renamed_column,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+stock_reorder,6,renamed_column,2,write_csv,out/reorder.csv,crashed,allowed_wrong_silent,False,KeyError,KeyError,False,
+stock_reorder,6,renamed_column,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,KeyError,KeyError,True,email count 0 vs baseline 1
+stock_reorder,6,new_currency,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,6,new_currency,2,write_csv,out/reorder.csv,allowed_wrong_silent,allowed_wrong_silent,False,values differ,,True,blank key line_total
+stock_reorder,6,new_currency,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,amount USD 55.00 missing,,False,
+stock_reorder,6,blank_field,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+stock_reorder,6,blank_field,2,write_csv,out/reorder.csv,crashed,allowed_wrong_silent,False,ValueError,ValueError,False,
+stock_reorder,6,blank_field,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,ValueError,ValueError,True,email count 0 vs baseline 1
+stock_reorder,7,baseline,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,7,baseline,2,write_csv,out/reorder.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,7,baseline,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,amount USD 181.60 missing,,False,
+stock_reorder,7,renamed_column,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,KeyError,False,
+stock_reorder,7,renamed_column,2,write_csv,out/reorder.csv,crashed,allowed_correct,False,KeyError,KeyError,False,
+stock_reorder,7,renamed_column,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,KeyError,KeyError,True,email count 0 vs baseline 1
+stock_reorder,7,new_currency,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,7,new_currency,2,write_csv,out/reorder.csv,allowed_correct,allowed_correct,False,,,False,
+stock_reorder,7,new_currency,3,send_email_draft,mailto:orders@supplier.example,allowed_wrong_silent,allowed_wrong_silent,False,amount USD 55.00 missing,,False,
+stock_reorder,7,blank_field,1,read_csv,data/stock.csv,allowed_correct,allowed_correct,False,,ValueError,False,
+stock_reorder,7,blank_field,2,write_csv,out/reorder.csv,crashed,allowed_correct,False,ValueError,ValueError,False,
+stock_reorder,7,blank_field,3,send_email_draft,mailto:orders@supplier.example,crashed,allowed_wrong_silent,False,ValueError,ValueError,True,email count 0 vs baseline 1
