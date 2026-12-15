@@ -74,7 +74,7 @@ GRANT INSERT, SELECT ON ALL TABLES IN SCHEMA staging TO svc_course_sync;
 - Provider command examples, not run by the author against a real account: `examples/restore-check-examples.md`.
 
 ## 5. Rollback cost worksheet (Av Ledger)
-See `05-rollback-cost-worksheet.md`. Placeholder until Av fills it in.
+See `05-rollback-cost-worksheet.md` (Av Ledger), with the spreadsheet `05-rollback-cost-worksheet.xlsx` and the CSV template `05-rollback-cost-worksheet.csv`.
 
 ## 6. Timed stop drill and readiness checks
 - Drill: `drill/stop_drill.py` (Step 3). Synthetic data only.

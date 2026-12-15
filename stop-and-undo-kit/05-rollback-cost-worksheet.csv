@@ -1,0 +1,31 @@
+section,name,unit,default,your_value,formula,label_or_source
+input,resolution_hours,hours per bad run,15,,,"Starting value; replace with hours measured on a restore test. Survey average time to resolve a data incident, March 2023, 200 data professionals, vendor-commissioned; incidents of any cause, not AI-agent writes."
+input,hourly_rate,currency per hour,60.94,,,"Starting value, no benefits load. 2025 national median wage, database administrators and architects, US Bureau of Labor Statistics."
+input,benefits_load,percent of hourly_rate (30 = 30%),,,,"Blank: no benefits load, as in the floor. Your payroll."
+input,restore_cost,currency per rollback,,,,Blank: left out of the floor. No public benchmark exists.
+input,reentry_cost: cost to re-enter legitimate writes lost on restore,currency per rollback,,,,Blank: no public benchmark exists. Restore path only; staged commits avoid it. A restore also rolls back legitimate writes made after the copy.
+input,customer_credits,currency per bad run,,,,Blank: no public benchmark exists.
+input,bad_runs_per_year,runs per year,,,,Blank: no public benchmark exists. Your incident log or the orphan query.
+input,control_1_revoke_build_hours,hours,,,,Blank: no public benchmark exists.
+input,control_1_revoke_monthly,currency per month,,,,Blank.
+input,control_2_run_close_orphan_query_build_hours,hours,,,,Blank: no public benchmark exists.
+input,control_2_run_close_orphan_query_monthly,currency per month,,,,Blank.
+input,control_3_staged_commits_build_hours,hours,,,,Blank: no public benchmark exists.
+input,control_3_staged_commits_monthly,currency per month,,,,Blank.
+input,control_4_restore_copy_monthly,currency per month,30,,,"Example only; replace with your own quote. Published backup-storage pricing worked example: storage only, one region."
+input,control_4_restore_copy_setup_hours,hours,,,,Blank: no public benchmark exists.
+input,spread_years,years,,,,Blank: one-off costs left out of annual control cost. Your accounting policy.
+output,loaded_hourly_rate,currency per hour,,,hourly_rate * (1 + benefits_load/100),Equals the wage when benefits_load is blank.
+output,labour_floor_per_bad_run,currency per bad run,,,resolution_hours * loaded_hourly_rate,"Modelled: Av Ledger's arithmetic. With the defaults, 914.10, about 914, a floor."
+output,cost_per_rollback_find_and_reverse,currency per rollback,,,labour_floor_per_bad_run + restore_cost + customer_credits,A floor while restore_cost or customer_credits is blank.
+output,cost_per_rollback_restore_path,currency per rollback,,,restore_cost + reentry_cost + customer_credits,"A blank line counts as zero, so a floor."
+output,net_cost_avoided_by_one_restore,currency per rollback,,,cost_per_rollback_find_and_reverse - cost_per_rollback_restore_path,Falls when legitimate writes must be re-entered after a restore.
+output,expected_annual_rollback_cost_find_and_reverse,currency per year,,,bad_runs_per_year * cost_per_rollback_find_and_reverse,Needs bad_runs_per_year.
+output,expected_annual_rollback_cost_restore_path,currency per year,,,bad_runs_per_year * cost_per_rollback_restore_path,Needs bad_runs_per_year.
+output,annual_cost_of_control (each of controls 1-4),currency per year,,,monthly * 12 + build_hours * loaded_hourly_rate / spread_years,"Control 4 with the default: 360 a year, modelled."
+output,break_even_rollbacks_avoided_per_year (each of controls 1-4),rollbacks per year,,,annual_cost_of_control / cost_per_rollback_find_and_reverse,"Restore copy: divisor is net_cost_avoided_by_one_restore, or the find-and-reverse cost while the restore path is unpriced. With defaults: about 0.39 a year, one every 2.5 years, modelled."
+output,years_per_rollback_avoided (each of controls 1-4),years,,,cost per rollback / annual_cost_of_control,
+decision,control_1_revoke_at_the_gate,approve or decline,,,,"Signed by: CFO, or the owner at a small firm. Restore test owner: named by the head of operations. Re-price date: ____. Reason if declined: ____."
+decision,control_2_run_close_and_orphan_query,approve or decline,,,,"Signed by: CFO, or the owner at a small firm. Restore test owner: named by the head of operations. Re-price date: ____. Reason if declined: ____."
+decision,control_3_staged_commits,approve or decline,,,,"Signed by: CFO, or the owner at a small firm. Restore test owner: named by the head of operations. Re-price date: ____. Reason if declined: ____."
+decision,control_4_restore_copy_out_of_reach,approve or decline,,,,"Signed by: CFO, or the owner at a small firm. Restore test owner: named by the head of operations. Re-price date: ____. Reason if declined: ____."
