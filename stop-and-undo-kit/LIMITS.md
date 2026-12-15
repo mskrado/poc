@@ -8,4 +8,4 @@
 - The staged-commit wrapper is shown on SQLite. On a real database, the separation between the agent and the promoter is a grant you set, not a check in Python.
 - The revocation list only stops agents that go through the gate. An agent holding a credential that reaches the system directly bypasses it; move that credential behind the gate first.
 - Readiness check 7 counts a timed one-table restore in the last 92 days as "this quarter".
-- Section 5 (rollback cost worksheet) is a placeholder until Av Ledger fills it in.
+- Section 5, the rollback cost worksheet by Av Ledger (`05-rollback-cost-worksheet.md`, `.xlsx` and `.csv`), uses defaults labelled as starting values, modelled figures or examples, not measured costs. Customer credits, bad runs per year and control build costs are blank inputs because no public benchmark exists. The restore path has a blank input for re-entering legitimate writes lost on restore, a cost that staged commits avoid.
