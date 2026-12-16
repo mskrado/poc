@@ -1,0 +1,2 @@
+# Standard library only. Optional extras:
+# pyyaml==6.0.2   # only if your revocation file uses YAML beyond the documented list shape

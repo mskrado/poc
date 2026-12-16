@@ -1,0 +1,5 @@
+revocations:            # read by the gate before every action; the agent's credential cannot write it
+  - agent: course-sync
+    by: j.doe
+    at: "2026-12-15T19:40:00Z"
+    reason: "stop drill"

@@ -18,5 +18,6 @@ Proof-of-concept projects — small, self-contained experiments that support art
 | [`agent-hire-kit/`](agent-hire-kit/) | Agent Hire Kit v26.10.31 (PF-20261031-fewer-people-more-agents): contention harness, payback calculator, isolation checklist, buyout worksheet, and job spec. Not a listing. |
 | [`holdout-harness/`](holdout-harness/) | Split-route and booking-cohort holdout harness (0.1.0, MIT): salted SHA-256 market bucketing, spillover guards, CUPED, bootstrap CIs, power/MDE helpers, and synthetic test data (see the README) |
 | [`paperwork-checked/`](paperwork-checked/) | Paperwork, Checked (PF-20261130-paperwork-checked, v26.11.30): five tested document prompts, a shared check layer, scorer and reconciliation scripts, synthetic samples, and a step-by-step guide (see the README) |
+| [`stop-and-undo-kit/`](stop-and-undo-kit/) | Stop-and-undo kit (PF-20261211-ai-you-can-stop-and-undo, v26.12.17): revoke one agent at the gate, run_open/run_complete lines with an orphan query (jq and Python), a staged-commit wrapper, a restore-copy reachability check, a timed stop drill on synthetic data, and readiness checks. Extends `agent-action-gate-kit/` (see the README) |
 
 Each subdirectory is runnable on its own. See its README for setup and test commands.

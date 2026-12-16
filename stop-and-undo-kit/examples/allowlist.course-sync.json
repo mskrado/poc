@@ -1,0 +1,36 @@
+{
+ "agent": "course-sync",
+ "credential": "svc-course-sync",
+ "version": 4,
+ "default": "deny",
+ "actions": [
+  {
+   "id": "read_submissions",
+   "tool": "sql",
+   "method": "GET",
+   "target": "lms/submissions/*",
+   "approval": "none"
+  },
+  {
+   "id": "archive_submission",
+   "tool": "sql",
+   "method": "STAGE",
+   "target": "lms/staging/submissions/*",
+   "approval": "none"
+  },
+  {
+   "id": "email_student",
+   "tool": "smtp",
+   "method": "SEND",
+   "target": "mail/students/*",
+   "approval": "human"
+  }
+ ],
+ "max_cost": [
+  {
+   "unit": "seconds",
+   "limit": 600,
+   "per": "run"
+  }
+ ]
+}
