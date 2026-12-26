@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "threshold_disclaimer": "Configurable starting defaults (not a published benchmark). Adjust these cutoffs to match your workflow's risk tolerance before acting on a tier.",
+  "thresholds": {
+    "coverage_now": 0.8,
+    "coverage_min": 0.2,
+    "error_rate_now": 0.02,
+    "error_rate_max": 0.1
+  },
+  "industries": [
+    "manufacturing",
+    "professional services",
+    "healthcare",
+    "media & entertainment",
+    "government & public sector"
+  ],
+  "receipts_columns": {
+    "workflow_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "industry": {
+      "type": "industry_enum",
+      "required": true
+    },
+    "workflow_name": {
+      "type": "string",
+      "required": true
+    },
+    "period": {
+      "type": "string",
+      "required": true
+    },
+    "outputs_total": {
+      "type": "int",
+      "min": 0,
+      "required": true
+    },
+    "outputs_checked": {
+      "type": "int",
+      "min": 0,
+      "required": true
+    },
+    "outputs_wrong_or_reworked": {
+      "type": "int",
+      "min": 0,
+      "required": true
+    },
+    "verification_required": {
+      "type": "enum",
+      "values": [
+        "yes",
+        "no"
+      ],
+      "required": true
+    },
+    "verification_confirmed": {
+      "type": "enum",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "required": true
+    },
+    "rollback_or_stop": {
+      "type": "enum",
+      "values": [
+        "tested",
+        "untested",
+        "none"
+      ],
+      "required": true
+    },
+    "audit_trail": {
+      "type": "enum",
+      "values": [
+        "yes",
+        "partial",
+        "no"
+      ],
+      "required": true
+    },
+    "hours_saved_claimed": {
+      "type": "float",
+      "required": false
+    },
+    "hours_saved_verified": {
+      "type": "float",
+      "required": false
+    },
+    "cost_delta_verified": {
+      "type": "float",
+      "required": false
+    },
+    "roi_tracked": {
+      "type": "enum",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "required": true
+    },
+    "data_label": {
+      "type": "string",
+      "required": true
+    },
+    "source_note": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "budget_columns": {
+    "workflow_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "industry": {
+      "type": "industry_enum",
+      "required": true
+    },
+    "baseline_ai_spend_2026": {
+      "type": "float",
+      "min": 0,
+      "required": false,
+      "currency": "USD"
+    },
+    "baseline_period": {
+      "type": "string",
+      "required": false
+    },
+    "baseline_months": {
+      "type": "int",
+      "min": 1,
+      "required": true
+    },
+    "rework_cost_2026": {
+      "type": "float",
+      "min": 0,
+      "required": false,
+      "currency": "USD"
+    },
+    "verified_savings_2026": {
+      "type": "float",
+      "required": false,
+      "currency": "USD"
+    },
+    "proposed_2027_ai_spend": {
+      "type": "float",
+      "min": 0,
+      "required": false,
+      "currency": "USD"
+    },
+    "pnl_sensitivity_variable": {
+      "type": "string",
+      "required": false
+    },
+    "pnl_sensitivity_delta": {
+      "type": "string",
+      "required": false
+    },
+    "assumption_2027": {
+      "type": "string",
+      "required": false
+    },
+    "assumption_condition": {
+      "type": "string",
+      "required": false
+    },
+    "source": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

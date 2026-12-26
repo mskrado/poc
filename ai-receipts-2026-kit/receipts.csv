@@ -1,0 +1,6 @@
+workflow_id,industry,workflow_name,period,outputs_total,outputs_checked,outputs_wrong_or_reworked,verification_required,verification_confirmed,rollback_or_stop,audit_trail,hours_saved_claimed,hours_saved_verified,cost_delta_verified,roi_tracked,data_label,source_note
+mfg-visual-qc-01,manufacturing,Visual quality inspection line,2026-Q3,500,450,6,yes,yes,tested,yes,200,180,-85000,yes,synthetic,SYNTHETIC starter example — replace with measured plant data
+ps-citation-check-01,professional services,Citation check before filing,2026-Q3,200,120,18,yes,unknown,untested,partial,90,,,no,synthetic,SYNTHETIC starter example — replace with measured firm data
+hc-ambient-note-01,healthcare,Draft clinical note review,2026-Q3,400,360,6,yes,yes,tested,yes,150,120,-52000,yes,synthetic,SYNTHETIC starter example — replace with measured clinical audit data
+me-adops-pacing-01,media & entertainment,Campaign pacing and disclosure check,2026-Q3,300,180,9,yes,yes,untested,partial,65,40,-18000,yes,synthetic,SYNTHETIC starter example — replace with measured studio data
+gov-resident-reply-01,government & public sector,Draft reply to resident correspondence,2026-Q3,250,30,2,yes,no,none,no,110,,,unknown,synthetic,SYNTHETIC starter example — replace with measured agency data
