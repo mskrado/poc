@@ -90,7 +90,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $50.00
   week: -$50.00; 30-day projection (x6): -$300.00
 
-net_value (measured window): -$20.00 = net_contribution -$50.00 + 1.00 h x $30.00/h ($30.00)
+net_value (measured window; hours valued at loaded rate, not cash saved): -$20.00 = net_contribution -$50.00 + 1.00 h x $30.00/h ($30.00)
 
 Final February verdict: Stop  (final February check; net_value=-20.00 < 0 over the measured window)
 
@@ -111,7 +111,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
   week: -$25.00; 30-day projection (x6): -$150.00
 
-net_value (measured window): -$50.00 = net_contribution -$25.00 + -0.83 h x $30.00/h (-$25.00)
+net_value (measured window; hours valued at loaded rate, not cash saved): -$50.00 = net_contribution -$25.00 + -0.83 h x $30.00/h (-$25.00)
 
 Final February verdict: Stop  (override_rate=0.30 >= 0.25)
 
@@ -132,7 +132,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
   week: -$25.00; 30-day projection (x6): -$150.00
 
-net_value (measured window): $5.00 = net_contribution -$25.00 + 1.00 h x $30.00/h ($30.00)
+net_value (measured window; hours valued at loaded rate, not cash saved): $5.00 = net_contribution -$25.00 + 1.00 h x $30.00/h ($30.00)
 
 Final February verdict: Tune  (override_rate=0.13 > 0.1; rework minutes rose from 50 to 90)
 
@@ -153,7 +153,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $40.00
   week: -$40.00; 30-day projection (x6): -$240.00
 
-net_value (measured window): $366.25 = net_contribution -$40.00 + 6.25 h x $65.00/h ($406.25)
+net_value (measured window; hours valued at loaded rate, not cash saved): $366.25 = net_contribution -$40.00 + 6.25 h x $65.00/h ($406.25)
 
 Final February verdict: Keep  (net_value=366.25 >= 0, hours saved > 0, override_rate=0.10 <= 0.1, rework did not rise)
 
@@ -179,7 +179,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $50.00
   week: -$50.00; 30-day projection (x6): -$300.00
 
-net_value (measured window): -$20.00 = net_contribution -$50.00 + 1.00 h x $30.00/h ($30.00)
+net_value (measured window; hours valued at loaded rate, not cash saved): -$20.00 = net_contribution -$50.00 + 1.00 h x $30.00/h ($30.00)
 
 Verdict (interim check): Tune  (net_value=-20.00 < 0 over the measured window)
   Suggestion: Cut the tool fee or raise workflow volume, then log another week.
@@ -201,7 +201,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
   week: -$25.00; 30-day projection (x6): -$150.00
 
-net_value (measured window): -$50.00 = net_contribution -$25.00 + -0.83 h x $30.00/h (-$25.00)
+net_value (measured window; hours valued at loaded rate, not cash saved): -$50.00 = net_contribution -$25.00 + -0.83 h x $30.00/h (-$25.00)
 
 Verdict (interim check): Stop  (override_rate=0.30 >= 0.25)
 
@@ -222,7 +222,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
   week: -$25.00; 30-day projection (x6): -$150.00
 
-net_value (measured window): $5.00 = net_contribution -$25.00 + 1.00 h x $30.00/h ($30.00)
+net_value (measured window; hours valued at loaded rate, not cash saved): $5.00 = net_contribution -$25.00 + 1.00 h x $30.00/h ($30.00)
 
 Verdict (interim check): Tune  (override_rate=0.13 > 0.1; rework minutes rose from 50 to 90)
 
@@ -243,7 +243,7 @@ net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $40.00
   week: -$40.00; 30-day projection (x6): -$240.00
 
-net_value (measured window): $366.25 = net_contribution -$40.00 + 6.25 h x $65.00/h ($406.25)
+net_value (measured window; hours valued at loaded rate, not cash saved): $366.25 = net_contribution -$40.00 + 6.25 h x $65.00/h ($406.25)
 
 Verdict (interim check): Keep  (net_value=366.25 >= 0, hours saved > 0, override_rate=0.10 <= 0.1, rework did not rise)
 
@@ -290,7 +290,7 @@ Each of the five starter profiles reaches **Ship in Jan** on its own workflow an
 | `handoff_rules.json` | Escalation routes, the mandatory `human_signoff` gate and seven seeded example cases |
 | `profiles/` | Five starter profiles, one per industry (see below) |
 | `handoff_rules.md` | One-page owner, exception and kill-switch checklist |
-| `test_kit.py` | Standard-library `unittest` suite (52 tests) |
+| `test_kit.py` | Standard-library `unittest` suite (58 tests) |
 | `LIMITS.md` | Scope and limits |
 | `SOURCES.md` | Provenance notes |
 | `requirements.txt` | Confirms the stdlib-only requirement |
@@ -312,10 +312,10 @@ Each of the five starter profiles reaches **Ship in Jan** on its own workflow an
 - **Ship in Jan** if the total is 20 or more, reversibility is at least 4 and handoff clarity is at least 4.
 - **Pilot next**: everything else.
 
-**Payback log.** Hours saved = baseline (active + rework) minutes minus AI-assisted (active + rework) minutes. `net_contribution` is cash only: gross incremental revenue - variable cost - channel/royalty fee - tool spend. Hours saved and `net_contribution` are reported separately and each is projected to 30 days by multiplying the 5-day figure by 6. A separate `net_value` line shows `net_contribution` + (hours saved × loaded hourly rate) over the measured 5-day window. Verdicts use this measured-window `net_value`, for every workflow, whether or not it records revenue.
+**Payback log.** Hours saved = baseline (active + rework) minutes minus AI-assisted (active + rework) minutes. `net_contribution` is cash only: gross incremental revenue - variable cost - channel/royalty fee - tool spend. Hours saved and `net_contribution` are reported separately and each is projected to 30 days by multiplying the 5-day figure by 6. A separate `net_value` line shows `net_contribution` + (hours saved × loaded hourly rate) over the measured 5-day window. Verdicts use this measured-window `net_value`, for every workflow, whether or not it records revenue. In `net_value`, hours saved are valued at the loaded hourly rate for comparison; that amount is not cash saved.
 - **Stop** if the override rate is 0.25 or more, or if `net_value` < 0 at the end of the February check.
 - **Tune** if `net_value` < 0 before the final February check; the log suggests cutting the tool fee or raising workflow volume.
-- **Keep** only if `net_value` >= 0, hours were saved, the override rate is 0.10 or less, and rework did not rise. A workflow that records incremental revenue but has `net_contribution` < 0 gets **Tune** at best, even if `net_value` >= 0.
+- **Keep** only if `net_value` >= 0, the override rate is 0.10 or less, and rework did not rise. A workflow that records no incremental revenue must also have saved hours (hours saved > 0). A workflow that records incremental revenue can get **Keep** even if hours saved <= 0, as long as `net_value` >= 0 and `net_contribution` >= 0. A workflow that records incremental revenue but has `net_contribution` < 0 gets **Tune** at best, even if `net_value` >= 0.
 - **Tune**: everything else.
 
 To mark the end of the February check, run `python3 payback_log.py <your_week>.csv --final`, or add an optional `february_final` column to the CSV and set it to `yes` on any row of that workflow. A profile accepts a top-level `"february_final": true`. Without this marker, a run is an interim check.

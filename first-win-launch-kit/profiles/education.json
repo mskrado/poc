@@ -7,6 +7,7 @@
   "owner": "The teacher who will use the material",
   "data_label": "example",
   "example_data_notice": "EXAMPLE DATA - illustrative numbers, not measured results",
+  "hours_valuation_note": "Teacher lesson and resource prep often happens in unpaid time. Saved hours are valued at the loaded rate for comparison; they are not banked cash. The win is time returned to teachers.",
   "candidates": [
     {
       "candidate_id": "edu-lesson-prep",

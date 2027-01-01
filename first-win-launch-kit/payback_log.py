@@ -209,8 +209,9 @@ def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None, final
     tune: list[str] = []
     if net_value < 0:
         tune.append(f"net_value={net_value:.2f} < 0 over the measured window")
-    if hours_saved_week <= 0:
-        tune.append("hours saved <= 0")
+    # Only workflows with no incremental revenue must save hours to get Keep.
+    if hours_saved_week <= 0 and ai["gross_incremental_revenue"] <= 0:
+        tune.append("hours saved <= 0 and no incremental revenue recorded")
     if nc_week < 0 and ai["gross_incremental_revenue"] > 0:
         tune.append(f"net_contribution={nc_week:.2f} < 0 on incremental revenue")
     if override_rate is None:
@@ -234,8 +235,13 @@ def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None, final
         reasons.extend(tune)
     else:
         verdict = "Keep"
+        hours_reason = "hours saved > 0"
+        if hours_saved_week <= 0:
+            hours_reason = "incremental revenue with net_contribution >= 0, so hours saved > 0 is not required"
+        elif ai["gross_incremental_revenue"] > 0:
+            hours_reason = "incremental revenue with net_contribution >= 0"
         reasons.append(
-            f"net_value={net_value:.2f} >= 0, hours saved > 0, override_rate={override_rate:.2f} "
+            f"net_value={net_value:.2f} >= 0, {hours_reason}, override_rate={override_rate:.2f} "
             f"<= {cfg['keep_max_override_rate']}, rework did not rise"
         )
 
@@ -261,6 +267,7 @@ def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None, final
         "net_contribution_30d_projected": nc_30d,
         "labour_value_of_hours_saved_week": labour_value_week,
         "net_value": net_value,
+        "net_value_note": "Hours are valued at the loaded rate for comparison; they are not cash saved.",
         "february_final": february_final,
         "verdict": verdict,
         "reasons": reasons,
@@ -326,10 +333,12 @@ def format_report(results: list[dict[str, Any]], title: str = "") -> str:
         )
         lines.append("")
         lines.append(
-            f"net_value (measured window): {_money(r['net_value'])} = net_contribution "
+            f"net_value (measured window; hours valued at loaded rate, not cash saved): {_money(r['net_value'])} = net_contribution "
             f"{_money(r['net_contribution_week'])} + {r['hours_saved_week']:.2f} h x "
             f"{_money(r['loaded_hourly_rate'])}/h ({_money(r['labour_value_of_hours_saved_week'])})"
         )
+        if r.get("hours_valuation_note"):
+            lines.append(f"  {r['hours_valuation_note']}")
         lines.append("")
         stage = "Final February verdict" if r["february_final"] else "Verdict (interim check)"
         lines.append(f"{stage}: {r['verdict']}  ({'; '.join(r['reasons'])})")
@@ -369,6 +378,9 @@ def main(argv: list[str] | None = None) -> int:
             rows = load_week_csv(path)
             title = f"Week log: {path.name}"
         results = analyse_all(rows, final=args.final)
+        if args.profile and profile.get("hours_valuation_note"):
+            for result in results:
+                result["hours_valuation_note"] = str(profile["hours_valuation_note"])
     except (InputError, OSError, json.JSONDecodeError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

@@ -232,6 +232,70 @@ class PaybackTests(unittest.TestCase):
                 self.assertGreater(r["net_value"], 0)
                 self.assertEqual(r["verdict"], "Tune")
 
+    def test_no_revenue_workflow_requires_hours_saved_for_keep(self):
+        for ai_min in (60, 72):  # zero hours saved, and hours lost
+            with self.subTest(ai_min=ai_min):
+                r = pl.analyse(self.one_hour_week(ai_min=ai_min, tool=0, rate=30 if ai_min == 60 else 0))
+                self.assertLessEqual(r["hours_saved_week"], 0)
+                self.assertEqual(r["net_value"], 0)
+                self.assertEqual(r["verdict"], "Tune")
+                self.assertIn("hours saved <= 0 and no incremental revenue recorded", r["reasons"])
+
+    def test_no_revenue_workflow_with_hours_saved_keeps(self):
+        r = pl.analyse(self.one_hour_week(tool=0))
+        self.assertGreater(r["hours_saved_week"], 0)
+        self.assertEqual(r["verdict"], "Keep")
+
+    def test_revenue_workflow_keeps_without_hours_saved(self):
+        for ai_min in (60, 72):  # zero hours saved, and one hour lost
+            for final in (False, True):
+                with self.subTest(ai_min=ai_min, final=final):
+                    r = pl.analyse(self.one_hour_week(ai_min=ai_min, revenue=20, tool=2), final=final)
+                    self.assertLessEqual(r["hours_saved_week"], 0)
+                    self.assertGreaterEqual(r["net_contribution_week"], 0)
+                    self.assertGreaterEqual(r["net_value"], 0)
+                    self.assertEqual(r["verdict"], "Keep")
+
+    def test_revenue_workflow_without_hours_saved_still_needs_other_conditions(self):
+        cases = {
+            "negative contribution": dict(revenue=2, tool=5),
+            "negative net value": dict(revenue=4, tool=2),
+            "override": dict(revenue=20, tool=2, overridden=4),
+            "rework": dict(revenue=20, tool=2, ai_rework=3),
+        }
+        for name, kw in cases.items():
+            with self.subTest(case=name):
+                r = pl.analyse(self.one_hour_week(ai_min=72, **kw))
+                self.assertLess(r["hours_saved_week"], 0)
+                self.assertEqual(r["verdict"], "Tune")
+        r = pl.analyse(self.one_hour_week(ai_min=72, revenue=20, tool=2, overridden=7))
+        self.assertEqual(r["verdict"], "Stop")
+        r = pl.analyse(self.one_hour_week(ai_min=72, revenue=4, tool=2), final=True)
+        self.assertEqual(r["verdict"], "Stop")
+
+    def test_output_labels_hours_as_not_cash(self):
+        r = pl.analyse(self.one_hour_week())
+        text = pl.format_report([r])
+        line = [x for x in text.splitlines() if x.startswith("net_value")][0]
+        self.assertIn("hours valued at loaded rate, not cash saved", line)
+        self.assertIn("not cash saved", r["net_value_note"])
+
+    def test_education_profile_surfaces_hours_valuation_note(self):
+        path = KIT_DIR / "profiles" / "education.json"
+        note = json.loads(path.read_text())["hours_valuation_note"]
+        for phrase in ("unpaid time", "loaded rate", "not banked cash", "time returned to teachers"):
+            self.assertIn(phrase, note)
+        for fmt in ("text", "json"):
+            with self.subTest(fmt=fmt):
+                code, out, err = run_cli(pl, ["--profile", str(path), "--format", fmt])
+                self.assertEqual(code, 0, err)
+                if fmt == "json":
+                    self.assertEqual(json.loads(out)[0]["hours_valuation_note"], note)
+                else:
+                    lines = out.splitlines()
+                    i = next(i for i, x in enumerate(lines) if x.startswith("net_value"))
+                    self.assertEqual(lines[i + 1].strip(), note)
+
     def test_no_hours_saved_and_no_contribution(self):
         rows = make_week(ai_min=70)
         self.assertEqual(pl.analyse(rows)["verdict"], "Tune")
