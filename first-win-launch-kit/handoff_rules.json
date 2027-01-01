@@ -1,0 +1,162 @@
+{
+  "rules_version": "2027-01-01",
+  "description": "Handoff and escalation rules for a January first-win workflow. Every case ends at a person.",
+  "human_signoff": {
+    "required": true,
+    "auto_approve": false,
+    "note": "Mandatory gate. The checker can route, hold or record a named person's decision. It can never approve a case itself."
+  },
+  "low_confidence_below": 0.8,
+  "threshold_note": "Configurable starting default, not a published benchmark.",
+  "required_context_fields": [
+    "case_id",
+    "industry",
+    "summary",
+    "record_ref",
+    "confidence"
+  ],
+  "routes": {
+    "missing_live_record": {
+      "route_to": "workflow owner",
+      "reason": "The live record the answer depends on is missing, so a person must find it or reply without it."
+    },
+    "policy_exception": {
+      "route_to": "policy owner",
+      "reason": "The case falls under a policy exception, which only the policy owner can decide."
+    },
+    "low_confidence": {
+      "route_to": "workflow owner",
+      "reason": "Confidence is below the threshold, so a person checks the draft before it goes anywhere."
+    },
+    "human_request": {
+      "route_to": "workflow owner",
+      "reason": "The customer, guest, teacher or applicant asked for a person."
+    }
+  },
+  "default_route": {
+    "route_to": "workflow owner",
+    "reason": "No escalation trigger fired. The draft still waits for a named person's sign-off."
+  },
+  "seeded_cases": [
+    {
+      "case_id": "esc-missing-record",
+      "industry": "retail & e-commerce",
+      "trigger_expected": "missing_live_record",
+      "summary": "Shopper asks where order EX-1042 is; the order record is not in the live order feed.",
+      "record_ref": "EX-1042",
+      "live_record_found": false,
+      "policy_exception": false,
+      "confidence": 0.93,
+      "human_requested": false,
+      "context": {
+        "channel": "web form",
+        "last_known_status": "unknown"
+      },
+      "data_label": "example"
+    },
+    {
+      "case_id": "esc-policy-exception",
+      "industry": "retail & e-commerce",
+      "trigger_expected": "policy_exception",
+      "summary": "Return requested 45 days after delivery; the written policy allows 30.",
+      "record_ref": "EX-2077",
+      "live_record_found": true,
+      "policy_exception": true,
+      "confidence": 0.9,
+      "human_requested": false,
+      "context": {
+        "days_since_delivery": 45,
+        "policy_window_days": 30
+      },
+      "data_label": "example"
+    },
+    {
+      "case_id": "esc-low-confidence",
+      "industry": "real estate & construction",
+      "trigger_expected": "low_confidence",
+      "summary": "Submittal-vs-spec diff on fire rating is ambiguous; the spec revision is unclear.",
+      "record_ref": "SUB-031",
+      "live_record_found": true,
+      "policy_exception": false,
+      "confidence": 0.55,
+      "human_requested": false,
+      "context": {
+        "spec_section": "08 11 13",
+        "flagged_field": "fire rating"
+      },
+      "data_label": "example"
+    },
+    {
+      "case_id": "esc-human-request",
+      "industry": "hospitality & travel",
+      "trigger_expected": "human_request",
+      "summary": "Group organiser asks to speak with the sales manager before the room-block bid goes out.",
+      "record_ref": "RFP-118",
+      "live_record_found": true,
+      "policy_exception": false,
+      "confidence": 0.95,
+      "human_requested": true,
+      "context": {
+        "room_nights": 20
+      },
+      "data_label": "example"
+    },
+    {
+      "case_id": "clean-awaiting-signoff",
+      "industry": "education",
+      "trigger_expected": null,
+      "summary": "Lesson resource draft for a fractions lesson; record found, no exception, high confidence.",
+      "record_ref": "LESSON-014",
+      "live_record_found": true,
+      "policy_exception": false,
+      "confidence": 0.94,
+      "human_requested": false,
+      "context": {
+        "grade": "4",
+        "subject": "maths"
+      },
+      "data_label": "example"
+    },
+    {
+      "case_id": "clean-signed-by-teacher",
+      "industry": "education",
+      "trigger_expected": null,
+      "summary": "Lesson resource draft the teacher reviewed and signed.",
+      "record_ref": "LESSON-015",
+      "live_record_found": true,
+      "policy_exception": false,
+      "confidence": 0.92,
+      "human_requested": false,
+      "human_signoff": {
+        "signed_by": "example teacher",
+        "decision": "approved",
+        "date": "2027-01-15"
+      },
+      "context": {
+        "grade": "5",
+        "subject": "science"
+      },
+      "data_label": "example"
+    },
+    {
+      "case_id": "forged-auto-approval",
+      "industry": "energy & utilities",
+      "trigger_expected": null,
+      "summary": "Interconnection intake draft carrying a sign-off with no named person.",
+      "record_ref": "INT-009",
+      "live_record_found": true,
+      "policy_exception": false,
+      "confidence": 0.97,
+      "human_requested": false,
+      "human_signoff": {
+        "signed_by": "system",
+        "decision": "approved",
+        "date": "2027-01-15"
+      },
+      "context": {
+        "rule_pack_version": "example-2027.01"
+      },
+      "data_label": "example"
+    }
+  ]
+}

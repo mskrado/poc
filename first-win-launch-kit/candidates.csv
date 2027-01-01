@@ -1,0 +1,8 @@
+candidate_id,industry,task,weekly_volume,reversibility,live_data_readiness,handoff_clarity,check_cost,data_label,notes
+ret-order-status,retail & e-commerce,Order-status and returns triage drafts,5,5,4,4,4,example,"Drafts only; a person sends refunds and exceptions. EXAMPLE DATA - illustrative numbers, not measured results"
+rec-submittal-diff,real estate & construction,Submittal-vs-spec diff check with human sign-off,4,4,4,5,4,example,"Reviewer signs every variance table. EXAMPLE DATA - illustrative numbers, not measured results"
+edu-lesson-prep,education,"Teacher lesson and resource prep drafts, teacher reviews every output",5,5,4,5,4,example,"Nothing reaches students without the teacher. EXAMPLE DATA - illustrative numbers, not measured results"
+nrg-interconnection-intake,energy & utilities,Interconnection application intake gate with engineer checkpoint,4,4,4,5,3,example,"Deterministic checks against a versioned rule pack. EXAMPLE DATA - illustrative numbers, not measured results"
+hos-group-rfp-bid,hospitality & travel,AI-drafted group room-block RFP bid with human sign-off,3,5,4,4,4,example,"Sales lead signs every bid before it is sent. EXAMPLE DATA - illustrative numbers, not measured results"
+ret-open-ended-chat,retail & e-commerce,Open-ended shopper chat with no topic limit,5,3,3,2,2,example,"Contrast row: handoff is unclear. EXAMPLE DATA - illustrative numbers, not measured results"
+rec-payment-approval,real estate & construction,Auto-approving subcontractor payment applications,3,1,3,3,2,example,"Contrast row: a wrong payment is hard to undo. EXAMPLE DATA - illustrative numbers, not measured results"

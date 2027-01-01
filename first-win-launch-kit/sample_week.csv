@@ -1,0 +1,31 @@
+workflow_id,industry,phase,day,active_minutes,rework_minutes,autonomous_count,escalated_count,overridden_count,loaded_hourly_rate,gross_incremental_revenue,variable_cost,channel_royalty_fee,tool_spend,data_label
+rec-submittal-diff,real estate & construction,baseline,1,150,20,0,0,0,65,0,0,0,0,example
+rec-submittal-diff,real estate & construction,baseline,2,150,20,0,0,0,65,0,0,0,0,example
+rec-submittal-diff,real estate & construction,baseline,3,150,20,0,0,0,65,0,0,0,0,example
+rec-submittal-diff,real estate & construction,baseline,4,150,20,0,0,0,65,0,0,0,0,example
+rec-submittal-diff,real estate & construction,baseline,5,150,20,0,0,0,65,0,0,0,0,example
+rec-submittal-diff,real estate & construction,ai_assisted,1,80,15,6,4,1,65,0,0,0,8,example
+rec-submittal-diff,real estate & construction,ai_assisted,2,80,15,6,4,1,65,0,0,0,8,example
+rec-submittal-diff,real estate & construction,ai_assisted,3,80,15,6,4,1,65,0,0,0,8,example
+rec-submittal-diff,real estate & construction,ai_assisted,4,80,15,6,4,1,65,0,0,0,8,example
+rec-submittal-diff,real estate & construction,ai_assisted,5,80,15,6,4,1,65,0,0,0,8,example
+example-tune-case,cross-industry,baseline,1,60,10,0,0,0,30,0,0,0,0,example
+example-tune-case,cross-industry,baseline,2,60,10,0,0,0,30,0,0,0,0,example
+example-tune-case,cross-industry,baseline,3,60,10,0,0,0,30,0,0,0,0,example
+example-tune-case,cross-industry,baseline,4,60,10,0,0,0,30,0,0,0,0,example
+example-tune-case,cross-industry,baseline,5,60,10,0,0,0,30,0,0,0,0,example
+example-tune-case,cross-industry,ai_assisted,1,40,18,20,10,4,30,0,0,0,5,example
+example-tune-case,cross-industry,ai_assisted,2,40,18,20,10,4,30,0,0,0,5,example
+example-tune-case,cross-industry,ai_assisted,3,40,18,20,10,4,30,0,0,0,5,example
+example-tune-case,cross-industry,ai_assisted,4,40,18,20,10,4,30,0,0,0,5,example
+example-tune-case,cross-industry,ai_assisted,5,40,18,20,10,4,30,0,0,0,5,example
+example-stop-case,cross-industry,baseline,1,50,10,0,0,0,30,0,0,0,0,example
+example-stop-case,cross-industry,baseline,2,50,10,0,0,0,30,0,0,0,0,example
+example-stop-case,cross-industry,baseline,3,50,10,0,0,0,30,0,0,0,0,example
+example-stop-case,cross-industry,baseline,4,50,10,0,0,0,30,0,0,0,0,example
+example-stop-case,cross-industry,baseline,5,50,10,0,0,0,30,0,0,0,0,example
+example-stop-case,cross-industry,ai_assisted,1,55,15,10,10,6,30,0,0,0,5,example
+example-stop-case,cross-industry,ai_assisted,2,55,15,10,10,6,30,0,0,0,5,example
+example-stop-case,cross-industry,ai_assisted,3,55,15,10,10,6,30,0,0,0,5,example
+example-stop-case,cross-industry,ai_assisted,4,55,15,10,10,6,30,0,0,0,5,example
+example-stop-case,cross-industry,ai_assisted,5,55,15,10,10,6,30,0,0,0,5,example
