@@ -29,3 +29,13 @@ example-stop-case,cross-industry,ai_assisted,2,55,15,10,10,6,30,0,0,0,5,example
 example-stop-case,cross-industry,ai_assisted,3,55,15,10,10,6,30,0,0,0,5,example
 example-stop-case,cross-industry,ai_assisted,4,55,15,10,10,6,30,0,0,0,5,example
 example-stop-case,cross-industry,ai_assisted,5,55,15,10,10,6,30,0,0,0,5,example
+example-negative-net-value,cross-industry,baseline,1,60,0,0,0,0,30,0,0,0,0,example
+example-negative-net-value,cross-industry,baseline,2,60,0,0,0,0,30,0,0,0,0,example
+example-negative-net-value,cross-industry,baseline,3,60,0,0,0,0,30,0,0,0,0,example
+example-negative-net-value,cross-industry,baseline,4,60,0,0,0,0,30,0,0,0,0,example
+example-negative-net-value,cross-industry,baseline,5,60,0,0,0,0,30,0,0,0,0,example
+example-negative-net-value,cross-industry,ai_assisted,1,48,0,20,5,1,30,0,0,0,10,example
+example-negative-net-value,cross-industry,ai_assisted,2,48,0,20,5,1,30,0,0,0,10,example
+example-negative-net-value,cross-industry,ai_assisted,3,48,0,20,5,1,30,0,0,0,10,example
+example-negative-net-value,cross-industry,ai_assisted,4,48,0,20,5,1,30,0,0,0,10,example
+example-negative-net-value,cross-industry,ai_assisted,5,48,0,20,5,1,30,0,0,0,10,example

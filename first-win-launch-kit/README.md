@@ -26,6 +26,10 @@ Compare a 5-day baseline with a 5-day AI-assisted run:
 ```bash
 python3 payback_log.py sample_week.csv
 ```
+At the end of the February check:
+```bash
+python3 payback_log.py sample_week.csv --final
+```
 Check the seeded handoff cases:
 ```bash
 python3 check_handoff.py
@@ -38,7 +42,7 @@ python3 payback_log.py --profile profiles/education.json
 Add `--format json` to any of the three tools for machine-readable output.
 
 ### Step 4 - Swap in your own numbers, then a person decides
-Copy `candidates.csv` and score your own candidate tasks. Log five baseline days and five AI-assisted days in the `sample_week.csv` format. Walk through `handoff_rules.md` and name the owner, the exception routes and the kill switch. In February, the workflow owner records Keep, Tune or Stop.
+Copy `candidates.csv` and score your own candidate tasks. Log five baseline days and five AI-assisted days in the `sample_week.csv` format. Walk through `handoff_rules.md` and name the owner, the exception routes and the kill switch. In February, rerun the log with `--final`, and the workflow owner records Keep, Tune or Stop.
 
 ## Worked example (example data)
 
@@ -66,8 +70,29 @@ Scores are 1-5, higher is better for a January start (check_cost 5 = cheap to ch
 Recommended January starter: edu-lesson-prep (Teacher lesson and resource prep drafts, teacher reviews every output) - Ship in Jan
 Data label: example. Example rows are illustrative, not measured results.
 
-$ python3 payback_log.py
+$ python3 payback_log.py sample_week.csv --final
 Week log: sample_week.csv
+
+== example-negative-net-value (cross-industry) [example] ==
+Time log, 5-day baseline vs 5-day AI-assisted run
+                            baseline   AI-assisted
+  active minutes                 300           240
+  rework minutes                   0             0
+  total minutes                  300           240
+  AI-assisted items: autonomous 100, escalated 25, overridden 5
+  override rate 4.0%, escalation rate 20.0%
+
+Hours saved (reported on its own)
+  week: 60 min = 1.00 h; 30-day projection (x6): 6.00 h
+  labour value of 30-day hours saved at $30.00/h: $180.00
+
+net_contribution (cash only, reported on its own)
+  gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $50.00
+  week: -$50.00; 30-day projection (x6): -$300.00
+
+net_value (measured window): -$20.00 = net_contribution -$50.00 + 1.00 h x $30.00/h ($30.00)
+
+Final February verdict: Stop  (final February check; net_value=-20.00 < 0 over the measured window)
 
 == example-stop-case (cross-industry) [example] ==
 Time log, 5-day baseline vs 5-day AI-assisted run
@@ -82,11 +107,13 @@ Hours saved (reported on its own)
   week: -50 min = -0.83 h; 30-day projection (x6): -5.00 h
   labour value of 30-day hours saved at $30.00/h: -$150.00
 
-net_contribution (reported on its own, never added to hours saved)
+net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
   week: -$25.00; 30-day projection (x6): -$150.00
 
-February verdict: Stop  (override_rate=0.30 >= 0.25)
+net_value (measured window): -$50.00 = net_contribution -$25.00 + -0.83 h x $30.00/h (-$25.00)
+
+Final February verdict: Stop  (override_rate=0.30 >= 0.25)
 
 == example-tune-case (cross-industry) [example] ==
 Time log, 5-day baseline vs 5-day AI-assisted run
@@ -101,11 +128,13 @@ Hours saved (reported on its own)
   week: 60 min = 1.00 h; 30-day projection (x6): 6.00 h
   labour value of 30-day hours saved at $30.00/h: $180.00
 
-net_contribution (reported on its own, never added to hours saved)
+net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
   week: -$25.00; 30-day projection (x6): -$150.00
 
-February verdict: Tune  (override_rate=0.13 > 0.1; rework minutes rose from 50 to 90)
+net_value (measured window): $5.00 = net_contribution -$25.00 + 1.00 h x $30.00/h ($30.00)
+
+Final February verdict: Tune  (override_rate=0.13 > 0.1; rework minutes rose from 50 to 90)
 
 == rec-submittal-diff (real estate & construction) [example] ==
 Time log, 5-day baseline vs 5-day AI-assisted run
@@ -120,11 +149,103 @@ Hours saved (reported on its own)
   week: 375 min = 6.25 h; 30-day projection (x6): 37.50 h
   labour value of 30-day hours saved at $65.00/h: $2,437.50
 
-net_contribution (reported on its own, never added to hours saved)
+net_contribution (cash only, reported on its own)
   gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $40.00
   week: -$40.00; 30-day projection (x6): -$240.00
 
-February verdict: Keep  (hours saved > 0, override_rate=0.10 <= 0.1, rework did not rise)
+net_value (measured window): $366.25 = net_contribution -$40.00 + 6.25 h x $65.00/h ($406.25)
+
+Final February verdict: Keep  (net_value=366.25 >= 0, hours saved > 0, override_rate=0.10 <= 0.1, rework did not rise)
+
+Example data is illustrative, not a measured result. Projections scale a 5-day log by 6.
+
+$ python3 payback_log.py sample_week.csv
+Week log: sample_week.csv
+
+== example-negative-net-value (cross-industry) [example] ==
+Time log, 5-day baseline vs 5-day AI-assisted run
+                            baseline   AI-assisted
+  active minutes                 300           240
+  rework minutes                   0             0
+  total minutes                  300           240
+  AI-assisted items: autonomous 100, escalated 25, overridden 5
+  override rate 4.0%, escalation rate 20.0%
+
+Hours saved (reported on its own)
+  week: 60 min = 1.00 h; 30-day projection (x6): 6.00 h
+  labour value of 30-day hours saved at $30.00/h: $180.00
+
+net_contribution (cash only, reported on its own)
+  gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $50.00
+  week: -$50.00; 30-day projection (x6): -$300.00
+
+net_value (measured window): -$20.00 = net_contribution -$50.00 + 1.00 h x $30.00/h ($30.00)
+
+Verdict (interim check): Tune  (net_value=-20.00 < 0 over the measured window)
+  Suggestion: Cut the tool fee or raise workflow volume, then log another week.
+
+== example-stop-case (cross-industry) [example] ==
+Time log, 5-day baseline vs 5-day AI-assisted run
+                            baseline   AI-assisted
+  active minutes                 250           275
+  rework minutes                  50            75
+  total minutes                  300           350
+  AI-assisted items: autonomous 50, escalated 50, overridden 30
+  override rate 30.0%, escalation rate 50.0%
+
+Hours saved (reported on its own)
+  week: -50 min = -0.83 h; 30-day projection (x6): -5.00 h
+  labour value of 30-day hours saved at $30.00/h: -$150.00
+
+net_contribution (cash only, reported on its own)
+  gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
+  week: -$25.00; 30-day projection (x6): -$150.00
+
+net_value (measured window): -$50.00 = net_contribution -$25.00 + -0.83 h x $30.00/h (-$25.00)
+
+Verdict (interim check): Stop  (override_rate=0.30 >= 0.25)
+
+== example-tune-case (cross-industry) [example] ==
+Time log, 5-day baseline vs 5-day AI-assisted run
+                            baseline   AI-assisted
+  active minutes                 300           200
+  rework minutes                  50            90
+  total minutes                  350           290
+  AI-assisted items: autonomous 100, escalated 50, overridden 20
+  override rate 13.3%, escalation rate 33.3%
+
+Hours saved (reported on its own)
+  week: 60 min = 1.00 h; 30-day projection (x6): 6.00 h
+  labour value of 30-day hours saved at $30.00/h: $180.00
+
+net_contribution (cash only, reported on its own)
+  gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $25.00
+  week: -$25.00; 30-day projection (x6): -$150.00
+
+net_value (measured window): $5.00 = net_contribution -$25.00 + 1.00 h x $30.00/h ($30.00)
+
+Verdict (interim check): Tune  (override_rate=0.13 > 0.1; rework minutes rose from 50 to 90)
+
+== rec-submittal-diff (real estate & construction) [example] ==
+Time log, 5-day baseline vs 5-day AI-assisted run
+                            baseline   AI-assisted
+  active minutes                 750           400
+  rework minutes                 100            75
+  total minutes                  850           475
+  AI-assisted items: autonomous 30, escalated 20, overridden 5
+  override rate 10.0%, escalation rate 40.0%
+
+Hours saved (reported on its own)
+  week: 375 min = 6.25 h; 30-day projection (x6): 37.50 h
+  labour value of 30-day hours saved at $65.00/h: $2,437.50
+
+net_contribution (cash only, reported on its own)
+  gross incremental revenue $0.00 - variable cost $0.00 - channel/royalty fee $0.00 - tool spend $40.00
+  week: -$40.00; 30-day projection (x6): -$240.00
+
+net_value (measured window): $366.25 = net_contribution -$40.00 + 6.25 h x $65.00/h ($406.25)
+
+Verdict (interim check): Keep  (net_value=366.25 >= 0, hours saved > 0, override_rate=0.10 <= 0.1, rework did not rise)
 
 Example data is illustrative, not a measured result. Projections scale a 5-day log by 6.
 
@@ -163,13 +284,13 @@ Each of the five starter profiles reaches **Ship in Jan** on its own workflow an
 |---|---|
 | `picker.py` | Scores candidate January tasks on weekly volume, reversibility, live-data readiness, handoff clarity and check cost; verdicts Ship in Jan / Pilot next / Skip for now |
 | `candidates.csv` | Example candidates: one starter row per release industry, plus two contrast rows |
-| `payback_log.py` | 5-day baseline vs 5-day AI-assisted run; hours saved and `net_contribution` reported separately; 30-day projection; Keep / Tune / Stop |
-| `sample_week.csv` | Example week logs: the construction submittal check plus one Tune and one Stop case |
+| `payback_log.py` | 5-day baseline vs 5-day AI-assisted run; hours saved, cash-only `net_contribution` and `net_value` on separate lines; 30-day projection; Keep / Tune / Stop |
+| `sample_week.csv` | Example week logs: the construction submittal check plus Tune and Stop cases, including negative net_value |
 | `check_handoff.py` | Routes cases through `handoff_rules.json`; escalations go to a person with full context; never approves anything itself |
 | `handoff_rules.json` | Escalation routes, the mandatory `human_signoff` gate and seven seeded example cases |
 | `profiles/` | Five starter profiles, one per industry (see below) |
 | `handoff_rules.md` | One-page owner, exception and kill-switch checklist |
-| `test_kit.py` | Standard-library `unittest` suite (40 tests) |
+| `test_kit.py` | Standard-library `unittest` suite (52 tests) |
 | `LIMITS.md` | Scope and limits |
 | `SOURCES.md` | Provenance notes |
 | `requirements.txt` | Confirms the stdlib-only requirement |
@@ -191,10 +312,13 @@ Each of the five starter profiles reaches **Ship in Jan** on its own workflow an
 - **Ship in Jan** if the total is 20 or more, reversibility is at least 4 and handoff clarity is at least 4.
 - **Pilot next**: everything else.
 
-**Payback log.** Hours saved = baseline (active + rework) minutes minus AI-assisted (active + rework) minutes. `net_contribution` = gross incremental revenue - variable cost - channel/royalty fee - tool spend. Both are projected to 30 days by multiplying the 5-day figure by 6, and they are never added together.
-- **Stop** if the override rate is 0.25 or more, or no hours were saved and `net_contribution` is not positive.
-- **Keep** if hours were saved, the override rate is 0.10 or less, rework did not rise, and `net_contribution` is not negative on a workflow that records incremental revenue.
+**Payback log.** Hours saved = baseline (active + rework) minutes minus AI-assisted (active + rework) minutes. `net_contribution` is cash only: gross incremental revenue - variable cost - channel/royalty fee - tool spend. Hours saved and `net_contribution` are reported separately and each is projected to 30 days by multiplying the 5-day figure by 6. A separate `net_value` line shows `net_contribution` + (hours saved × loaded hourly rate) over the measured 5-day window. Verdicts use this measured-window `net_value`, for every workflow, whether or not it records revenue.
+- **Stop** if the override rate is 0.25 or more, or if `net_value` < 0 at the end of the February check.
+- **Tune** if `net_value` < 0 before the final February check; the log suggests cutting the tool fee or raising workflow volume.
+- **Keep** only if `net_value` >= 0, hours were saved, the override rate is 0.10 or less, and rework did not rise. A workflow that records incremental revenue but has `net_contribution` < 0 gets **Tune** at best, even if `net_value` >= 0.
 - **Tune**: everything else.
+
+To mark the end of the February check, run `python3 payback_log.py <your_week>.csv --final`, or add an optional `february_final` column to the CSV and set it to `yes` on any row of that workflow. A profile accepts a top-level `"february_final": true`. Without this marker, a run is an interim check.
 
 **Handoff.** Missing live record, policy exception, low confidence and human request each route the case to a person with full context. Every other case waits for a named person's sign-off. A sign-off from "system" or with no name is rejected.
 

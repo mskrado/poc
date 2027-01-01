@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import csv
 import io
 import itertools
 import json
@@ -133,7 +134,7 @@ class PaybackTests(unittest.TestCase):
         r = pl.analyse(make_week(revenue=100, variable=30, fee=10, tool=5))
         text = pl.format_report([r])
         self.assertIn("Hours saved (reported on its own)", text)
-        self.assertIn("net_contribution (reported on its own", text)
+        self.assertIn("net_contribution (cash only, reported on its own)", text)
         self.assertNotIn("total payback", text.lower())
         combined = r["labour_value_of_hours_saved_30d"] + r["net_contribution_30d_projected"]
         self.assertNotIn(f"{combined:,.2f}", text)
@@ -151,16 +152,147 @@ class PaybackTests(unittest.TestCase):
         r = pl.analyse(make_week(revenue=10, variable=30, fee=5, tool=5))
         self.assertEqual(r["verdict"], "Tune")
 
-    def test_tool_spend_alone_does_not_block_keep(self):
-        r = pl.analyse(make_week(tool=5))
-        self.assertLess(r["net_contribution_week"], 0)
-        self.assertEqual(r["verdict"], "Keep")
-
     def test_stop_on_high_override(self):
         self.assertEqual(pl.analyse(make_week(overridden=7))["verdict"], "Stop")  # 7/25 = 0.28
 
-    def test_stop_when_no_hours_saved_and_no_contribution(self):
-        self.assertEqual(pl.analyse(make_week(ai_min=70))["verdict"], "Stop")
+    @staticmethod
+    def one_hour_week(**kw):
+        # Saves 12 minutes a day x 5 days = 1 hour over the measured window; at $30/h = $30.
+        args = dict(base_min=60, ai_min=48, base_rework=0, ai_rework=0, tool=0.0, rate=30.0)
+        args.update(kw)
+        return make_week(**args)
+
+    def test_net_value_formula(self):
+        r = pl.analyse(self.one_hour_week(revenue=20, variable=5, fee=3, tool=2))
+        self.assertAlmostEqual(r["net_contribution_week"], 50.0)
+        self.assertAlmostEqual(r["hours_saved_week"], 1.0)
+        self.assertAlmostEqual(r["net_value"], 50.0 + 1.0 * 30.0)
+
+    def test_net_value_is_its_own_line(self):
+        r = pl.analyse(self.one_hour_week(tool=2))
+        text = pl.format_report([r])
+        lines = [line for line in text.splitlines() if line.startswith("net_value")]
+        self.assertEqual(len(lines), 1)
+        self.assertIn("$20.00", lines[0])
+        self.assertIn("net_contribution (cash only, reported on its own)", text)
+        self.assertIn("week: -$10.00", text)
+        self.assertEqual(r["net_contribution_week"], -10.0)
+
+    def test_keep_when_net_value_positive_without_revenue(self):
+        r = pl.analyse(self.one_hour_week(tool=5))  # net_value = -25 + 30 = 5
+        self.assertLess(r["net_contribution_week"], 0)
+        self.assertAlmostEqual(r["net_value"], 5.0)
+        self.assertEqual(r["verdict"], "Keep")
+
+    def test_keep_when_net_value_exactly_zero(self):
+        for final in (False, True):
+            with self.subTest(final=final):
+                r = pl.analyse(self.one_hour_week(tool=6), final=final)
+                self.assertEqual(r["net_value"], 0.0)
+                self.assertEqual(r["verdict"], "Keep")
+
+    def test_tune_when_tool_spend_makes_net_value_negative(self):
+        r = pl.analyse(self.one_hour_week(tool=7))  # net_value = -35 + 30 = -5
+        self.assertAlmostEqual(r["net_value"], -5.0)
+        self.assertEqual(r["verdict"], "Tune")
+        self.assertEqual(r["suggestions"], ["Cut the tool fee or raise workflow volume, then log another week."])
+        self.assertIn("Cut the tool fee or raise workflow volume", pl.format_report([r]))
+
+    def test_tune_when_revenue_workflow_has_negative_net_value(self):
+        r = pl.analyse(self.one_hour_week(revenue=10, variable=20, fee=5, tool=2))
+        self.assertLess(r["net_value"], 0)
+        self.assertEqual(r["verdict"], "Tune")
+        self.assertTrue(r["suggestions"])
+
+    def test_stop_when_final_and_net_value_negative(self):
+        for kw in (dict(tool=7), dict(revenue=10, variable=20, fee=5, tool=2)):
+            with self.subTest(kw=kw):
+                r = pl.analyse(self.one_hour_week(**kw), final=True)
+                self.assertLess(r["net_value"], 0)
+                self.assertEqual(r["verdict"], "Stop")
+                self.assertTrue(r["february_final"])
+
+    def test_final_does_not_stop_positive_net_value(self):
+        r = pl.analyse(self.one_hour_week(tool=1), final=True)
+        self.assertEqual(r["verdict"], "Keep")
+
+    def test_revenue_workflow_negative_contribution_tunes_despite_positive_net_value(self):
+        rows = self.one_hour_week(revenue=10, variable=5, fee=2, tool=5)  # nc = -10, net_value = 20
+        for final in (False, True):
+            with self.subTest(final=final):
+                r = pl.analyse(rows, final=final)
+                self.assertLess(r["net_contribution_week"], 0)
+                self.assertGreater(r["net_value"], 0)
+                self.assertEqual(r["verdict"], "Tune")
+
+    def test_positive_net_value_still_needs_quality_conditions(self):
+        for kw in (dict(overridden=4), dict(ai_rework=2)):
+            with self.subTest(kw=kw):
+                r = pl.analyse(self.one_hour_week(**kw))
+                self.assertGreater(r["net_value"], 0)
+                self.assertEqual(r["verdict"], "Tune")
+
+    def test_no_hours_saved_and_no_contribution(self):
+        rows = make_week(ai_min=70)
+        self.assertEqual(pl.analyse(rows)["verdict"], "Tune")
+        self.assertEqual(pl.analyse(rows, final=True)["verdict"], "Stop")
+
+    def write_log(self, td, rows, final_value=None):
+        path = Path(td) / "week.csv"
+        cols = list(pl.REQUIRED_COLUMNS)
+        if final_value is not None:
+            cols.append("february_final")
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+            w.writeheader()
+            for row in rows:
+                row = dict(row)
+                if final_value is not None:
+                    row["february_final"] = final_value
+                w.writerow(row)
+        return path
+
+    def test_cli_final_flag(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = self.write_log(td, self.one_hour_week(tool=7))
+            code, out, err = run_cli(pl, [str(path), "--format", "json"])
+            self.assertEqual(code, 0, err)
+            self.assertEqual(json.loads(out)[0]["verdict"], "Tune")
+            code, out, err = run_cli(pl, [str(path), "--format", "json", "--final"])
+            self.assertEqual(code, 0, err)
+            self.assertEqual(json.loads(out)[0]["verdict"], "Stop")
+
+    def test_february_final_column(self):
+        with tempfile.TemporaryDirectory() as td:
+            for value, expected in (("yes", "Stop"), ("no", "Tune"), ("", "Tune")):
+                with self.subTest(value=value):
+                    path = self.write_log(td, self.one_hour_week(tool=7), final_value=value)
+                    code, out, err = run_cli(pl, [str(path), "--format", "json"])
+                    self.assertEqual(code, 0, err)
+                    self.assertEqual(json.loads(out)[0]["verdict"], expected)
+            path = self.write_log(td, self.one_hour_week(tool=7), final_value="maybe")
+            code, _, err = run_cli(pl, [str(path)])
+            self.assertEqual(code, 2)
+            self.assertIn("february_final", err)
+
+    def test_profile_final_flag(self):
+        source = json.loads((KIT_DIR / "profiles" / "education.json").read_text())
+        rows = self.one_hour_week(tool=7)
+        source["week_log"] = [{c: r[c] for c in pl.REQUIRED_COLUMNS} for r in rows]
+        for row in source["week_log"]:
+            for c in ("workflow_id", "industry"):
+                row.pop(c)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "profile.json"
+            path.write_text(json.dumps(source))
+            code, out, _ = run_cli(pl, ["--profile", str(path), "--format", "json"])
+            self.assertEqual(json.loads(out)[0]["verdict"], "Tune")
+            code, out, _ = run_cli(pl, ["--profile", str(path), "--format", "json", "--final"])
+            self.assertEqual(json.loads(out)[0]["verdict"], "Stop")
+            source["february_final"] = True
+            path.write_text(json.dumps(source))
+            code, out, _ = run_cli(pl, ["--profile", str(path), "--format", "json"])
+            self.assertEqual(json.loads(out)[0]["verdict"], "Stop")
 
     def test_override_rate(self):
         r = pl.analyse(make_week(handled=(20, 5), overridden=1))
@@ -299,7 +431,7 @@ class ProfileTests(unittest.TestCase):
                 self.assertIn("Ship in Jan", out)
                 code, out, err = run_cli(pl, ["--profile", str(p)])
                 self.assertEqual(code, 0, err)
-                self.assertIn("February verdict:", out)
+                self.assertIn("Verdict (interim check):", out)
                 self.assertIn("net_contribution", out)
 
     def test_education_profile_is_lesson_prep(self):

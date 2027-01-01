@@ -44,6 +44,7 @@ One page for the person who owns a January first-win workflow. Fill in the blank
 
 ## 5. February check
 
-- [ ] Run `python3 payback_log.py <your_week>.csv`.
-- [ ] Read hours saved and `net_contribution` separately. Bookings are not payback.
+- [ ] Run `python3 payback_log.py <your_week>.csv --final`.
+- [ ] Read hours saved, cash-only `net_contribution` and `net_value` as separate lines. Bookings are not payback.
+- [ ] If `net_value` is still below zero at this final check, the verdict is Stop.
 - [ ] The owner records the verdict: Keep, Tune or Stop.

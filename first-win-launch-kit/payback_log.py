@@ -6,10 +6,13 @@ Standard library only (Python 3.11+). Deterministic and offline.
 Compares a 5-day baseline with a 5-day AI-assisted run and reports, separately:
   * hours saved (and their labour value at the loaded hourly rate)
   * net_contribution = gross incremental revenue - variable cost
-                      - channel/royalty fee - tool spend
-The two are never added into one "payback" number.
+                      - channel/royalty fee - tool spend (cash only)
+A third, separate line reports net_value over the measured 5-day window:
+  net_value = net_contribution + (hours saved x loaded hourly rate)
+Use --final, or set the optional february_final column, at the end of the
+February check.
 
-Projects both to 30 days (February check) and gives a Keep / Tune / Stop verdict.
+Projects hours saved and net_contribution to 30 days and gives a Keep / Tune / Stop verdict.
 
 Input is a week-log CSV (long format, one row per day and phase) or a starter
 profile JSON (--profile) whose week_log holds the same rows.
@@ -104,11 +107,25 @@ def normalise_rows(rows: list[dict[str, Any]], source: str) -> list[dict[str, An
             row[col] = _num(r.get(col), where, col)
         for col in ("autonomous_count", "escalated_count", "overridden_count"):
             row[col] = int(_num(r.get(col), where, col, integer=True))
+        row["february_final"] = parse_final(r.get("february_final"), where)
         handled = row["autonomous_count"] + row["escalated_count"]
         if row["overridden_count"] > handled:
             raise InputError(f"{where}: overridden_count exceeds autonomous + escalated")
         out.append(row)
     return out
+
+
+def parse_final(raw: Any, where: str) -> bool:
+    if raw is None:
+        return False
+    if isinstance(raw, bool):
+        return raw
+    text = str(raw).strip().lower()
+    if text in ("", "no", "false", "0"):
+        return False
+    if text in ("yes", "true", "1"):
+        return True
+    raise InputError(f"{where}, column 'february_final': expected yes or no, got {raw!r}")
 
 
 def load_week_csv(path: Path | str) -> list[dict[str, Any]]:
@@ -127,6 +144,7 @@ def rows_from_profile(profile: dict[str, Any]) -> list[dict[str, Any]]:
         r.setdefault("workflow_id", profile["profile_id"])
         r.setdefault("industry", profile["industry"])
         r.setdefault("data_label", profile["data_label"])
+        r.setdefault("february_final", profile.get("february_final", False))
         rows.append(r)
     return normalise_rows(rows, f"profile {profile['profile_id']}")
 
@@ -146,7 +164,7 @@ def _phase_totals(rows: list[dict[str, Any]]) -> dict[str, float]:
     return t
 
 
-def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None, final: bool = False) -> dict[str, Any]:
     cfg = cfg or DEFAULTS
     ids = sorted({r["workflow_id"] for r in rows})
     if len(ids) != 1:
@@ -182,38 +200,48 @@ def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None) -> di
         - ai["tool_spend"]
     )
     nc_30d = nc_week * SCALE
+    labour_value_week = hours_saved_week * rate
+    net_value = nc_week + labour_value_week
+    february_final = bool(final or any(r.get("february_final", False) for r in rows))
 
     reasons: list[str] = []
     rework_up = ai["rework_minutes"] > base["rework_minutes"]
+    tune: list[str] = []
+    if net_value < 0:
+        tune.append(f"net_value={net_value:.2f} < 0 over the measured window")
+    if hours_saved_week <= 0:
+        tune.append("hours saved <= 0")
+    if nc_week < 0 and ai["gross_incremental_revenue"] > 0:
+        tune.append(f"net_contribution={nc_week:.2f} < 0 on incremental revenue")
+    if override_rate is None:
+        tune.append("no AI-assisted items counted, override rate unknown")
+    elif override_rate > cfg["keep_max_override_rate"]:
+        tune.append(f"override_rate={override_rate:.2f} > {cfg['keep_max_override_rate']}")
+    if rework_up:
+        tune.append(
+            f"rework minutes rose from {base['rework_minutes']:.0f} to {ai['rework_minutes']:.0f}"
+        )
+
     if override_rate is not None and override_rate >= cfg["stop_min_override_rate"]:
         verdict = "Stop"
         reasons.append(f"override_rate={override_rate:.2f} >= {cfg['stop_min_override_rate']}")
-    elif hours_saved_week <= 0 and nc_week <= 0:
+    elif net_value < 0 and february_final:
         verdict = "Stop"
-        reasons.append("no hours saved and net_contribution is not positive")
+        reasons.append("final February check")
+        reasons.extend(tune)
+    elif tune:
+        verdict = "Tune"
+        reasons.extend(tune)
     else:
-        tune = []
-        if hours_saved_week <= 0:
-            tune.append("hours saved <= 0")
-        if nc_week < 0 and ai["gross_incremental_revenue"] > 0:
-            tune.append(f"net_contribution={nc_week:.2f} < 0 on incremental revenue")
-        if override_rate is None:
-            tune.append("no AI-assisted items counted, override rate unknown")
-        elif override_rate > cfg["keep_max_override_rate"]:
-            tune.append(f"override_rate={override_rate:.2f} > {cfg['keep_max_override_rate']}")
-        if rework_up:
-            tune.append(
-                f"rework minutes rose from {base['rework_minutes']:.0f} to {ai['rework_minutes']:.0f}"
-            )
-        if tune:
-            verdict = "Tune"
-            reasons.extend(tune)
-        else:
-            verdict = "Keep"
-            reasons.append(
-                f"hours saved > 0, override_rate={override_rate:.2f} "
-                f"<= {cfg['keep_max_override_rate']}, rework did not rise"
-            )
+        verdict = "Keep"
+        reasons.append(
+            f"net_value={net_value:.2f} >= 0, hours saved > 0, override_rate={override_rate:.2f} "
+            f"<= {cfg['keep_max_override_rate']}, rework did not rise"
+        )
+
+    suggestions: list[str] = []
+    if net_value < 0 and verdict == "Tune":
+        suggestions.append("Cut the tool fee or raise workflow volume, then log another week.")
 
     return {
         "workflow_id": ids[0],
@@ -231,16 +259,20 @@ def analyse(rows: list[dict[str, Any]], cfg: dict[str, Any] | None = None) -> di
         "net_contribution_components_week": {c: ai[c] for c in MONEY_COLUMNS},
         "net_contribution_week": nc_week,
         "net_contribution_30d_projected": nc_30d,
+        "labour_value_of_hours_saved_week": labour_value_week,
+        "net_value": net_value,
+        "february_final": february_final,
         "verdict": verdict,
         "reasons": reasons,
+        "suggestions": suggestions,
     }
 
 
-def analyse_all(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def analyse_all(rows: list[dict[str, Any]], final: bool = False) -> list[dict[str, Any]]:
     groups: dict[str, list[dict[str, Any]]] = {}
     for r in rows:
         groups.setdefault(r["workflow_id"], []).append(r)
-    return [analyse(groups[k]) for k in sorted(groups)]
+    return [analyse(groups[k], final=final) for k in sorted(groups)]
 
 
 def _money(v: float) -> str:
@@ -281,7 +313,7 @@ def format_report(results: list[dict[str, Any]], title: str = "") -> str:
             f"{_money(r['labour_value_of_hours_saved_30d'])}"
         )
         lines.append("")
-        lines.append("net_contribution (reported on its own, never added to hours saved)")
+        lines.append("net_contribution (cash only, reported on its own)")
         lines.append(
             f"  gross incremental revenue {_money(c['gross_incremental_revenue'])}"
             f" - variable cost {_money(c['variable_cost'])}"
@@ -293,7 +325,16 @@ def format_report(results: list[dict[str, Any]], title: str = "") -> str:
             f"30-day projection (x{SCALE:g}): {_money(r['net_contribution_30d_projected'])}"
         )
         lines.append("")
-        lines.append(f"February verdict: {r['verdict']}  ({'; '.join(r['reasons'])})")
+        lines.append(
+            f"net_value (measured window): {_money(r['net_value'])} = net_contribution "
+            f"{_money(r['net_contribution_week'])} + {r['hours_saved_week']:.2f} h x "
+            f"{_money(r['loaded_hourly_rate'])}/h ({_money(r['labour_value_of_hours_saved_week'])})"
+        )
+        lines.append("")
+        stage = "Final February verdict" if r["february_final"] else "Verdict (interim check)"
+        lines.append(f"{stage}: {r['verdict']}  ({'; '.join(r['reasons'])})")
+        for suggestion in r["suggestions"]:
+            lines.append(f"  Suggestion: {suggestion}")
     lines.append("")
     lines.append("Example data is illustrative, not a measured result. Projections scale a 5-day log by 6.")
     return "\n".join(lines)
@@ -303,6 +344,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Compare a 5-day baseline with a 5-day AI-assisted run.")
     p.add_argument("week_log", nargs="?", default=None, help="week log CSV (default: sample_week.csv)")
     p.add_argument("--profile", help="starter profile JSON; uses the profile's week_log")
+    p.add_argument("--final", action="store_true",
+                   help="mark this run as the end of the February check (negative net_value then gives Stop)")
     p.add_argument("--format", choices=["text", "json"], default="text")
     p.add_argument("--out", help="write output to this file instead of stdout")
     return p
@@ -325,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
             path = Path(args.week_log) if args.week_log else KIT_DIR / "sample_week.csv"
             rows = load_week_csv(path)
             title = f"Week log: {path.name}"
-        results = analyse_all(rows)
+        results = analyse_all(rows, final=args.final)
     except (InputError, OSError, json.JSONDecodeError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
